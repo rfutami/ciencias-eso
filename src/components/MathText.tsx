@@ -1,6 +1,6 @@
 'use client';
 
-import { Fragment } from 'react';
+import { Fragment, memo } from 'react';
 import type { ReactNode } from 'react';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
@@ -34,7 +34,7 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
   return nodes;
 }
 
-export default function MathText({ text, className }: { text: string; className?: string }) {
+function MathText({ text, className }: { text: string; className?: string }) {
   const segments = text.split(DISPLAY_SPLIT);
   return (
     <span className={className}>
@@ -48,3 +48,5 @@ export default function MathText({ text, className }: { text: string; className?
     </span>
   );
 }
+
+export default memo(MathText);

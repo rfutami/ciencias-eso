@@ -425,18 +425,19 @@ export default function FunctionPlot({ config, progress }: VisualProps) {
     const hasRoots = Number.isFinite(x1) || Number.isFinite(x2);
     const hasVertex = Number.isFinite(vertexX) && Number.isFinite(vertexY);
     const phases = 2 + (hasRoots ? 1 : 0) + (hasVertex ? 1 : 0);
-    let phase = 1;
+    const rootsPhase = 2;
+    const vertexPhase = hasRoots ? 3 : 2;
     return (
       <CanvasSvg label="Parábola">
         <Frame plot={plot} xMin={dom.xMin} xMax={dom.xMax} yMin={dom.yMin} yMax={dom.yMax} />
         <Curve f={f} plot={plot} xMin={dom.xMin} xMax={dom.xMax} yMin={dom.yMin} yMax={dom.yMax} color={COLORS.accent} />
-        {hasRoots && shown(progress, ++phase, phases) ? (
+        {hasRoots && shown(progress, rootsPhase, phases) ? (
           <g>
             {Number.isFinite(x1) ? <Dot x={plot.x(x1)} y={plot.y(0)} label={`x₁ = ${fmt(x1)}`} labelDx={8} labelDy={18} /> : null}
             {Number.isFinite(x2) ? <Dot x={plot.x(x2)} y={plot.y(0)} label={`x₂ = ${fmt(x2)}`} labelDx={8} labelDy={18} /> : null}
           </g>
         ) : null}
-        {hasVertex && shown(progress, ++phase, phases) ? (
+        {hasVertex && shown(progress, vertexPhase, phases) ? (
           <g>
             <line x1={plot.x(vertexX)} y1={plot.y(dom.yMin)} x2={plot.x(vertexX)} y2={plot.y(dom.yMax)} stroke={COLORS.muted} strokeWidth="1.5" strokeDasharray="6 4" />
             <Dot x={plot.x(vertexX)} y={plot.y(vertexY)} label={`vértice (${fmt(vertexX)}, ${fmt(vertexY)})`} labelDx={8} labelDy={-8} />

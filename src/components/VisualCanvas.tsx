@@ -1,7 +1,7 @@
 'use client';
 
 import type { ComponentType } from 'react';
-import type { VisualSpecType } from '@/types/exercise';
+import type { ExerciseInstance, VisualSpecType } from '@/types/exercise';
 import FunctionPlot from './visuals/FunctionPlot';
 import GeometryTriangle from './visuals/GeometryTriangle';
 import TrigCircle from './visuals/TrigCircle';
@@ -30,7 +30,7 @@ const REGISTRY: Record<VisualSpecType, ComponentType<VisualProps>> = {
 };
 
 export interface VisualCanvasProps {
-  visualSpec: { type: VisualSpecType; config: Record<string, any> };
+  visualSpec: ExerciseInstance['visualSpec'];
   stepIndex: number;
   totalSteps: number;
 }
