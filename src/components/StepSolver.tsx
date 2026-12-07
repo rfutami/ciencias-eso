@@ -24,13 +24,21 @@ export interface StepSolverProps {
   exercise: ExerciseInstance;
   studentId: string;
   onCompleted?: (earnedStar: boolean) => void;
+  onStepChange?: (stepIndex: number) => void;
+  hideVisual?: boolean;
 }
 
 function computeDurationSeconds(startMs: number): number {
   return Math.max(1, Math.round((Date.now() - startMs) / 1000));
 }
 
-export default function StepSolver({ exercise, studentId, onCompleted }: StepSolverProps) {
+export default function StepSolver({
+  exercise,
+  studentId,
+  onCompleted,
+  onStepChange,
+  hideVisual = false,
+}: StepSolverProps) {
   const [stepStates, setStepStates] = useState<StepState[]>(() =>
     exercise.steps.map((step, i) => ({
       status: i === 0 ? 'active' : 'locked',
@@ -107,6 +115,7 @@ export default function StepSolver({ exercise, studentId, onCompleted }: StepSol
       })
     );
     setCurrentStepIdx(idx + 1);
+    onStepChange?.(idx + 1);
   }
 
   function handleHint(idx: number) {
@@ -145,7 +154,9 @@ export default function StepSolver({ exercise, studentId, onCompleted }: StepSol
           <MathText text={exercise.statementLatex} />
         </p>
       </div>
-      <VisualCanvas visualSpec={exercise.visualSpec} stepIndex={currentStepIdx} totalSteps={exercise.steps.length} />
+      {hideVisual ? null : (
+        <VisualCanvas visualSpec={exercise.visualSpec} stepIndex={currentStepIdx} totalSteps={exercise.steps.length} />
+      )}
       <ol className="space-y-3 list-none">
         {exercise.steps.map((step, idx) => {
           const st = stepStates[idx];

@@ -36,5 +36,8 @@
     "typescript": "~6.0",
     "vite": "^6.4.6",
     "vitest": "^3.2.4"
+  },
+  "overrides": {
+    "magic-string": "0.30.21"
   }
 }
