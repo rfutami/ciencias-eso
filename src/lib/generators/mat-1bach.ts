@@ -1,5 +1,5 @@
 import { DifficultyLevel, ExerciseInstance, ExerciseStep } from '@/types/exercise';
-import { exerciseId, makeStep, pick, ri } from './helpers';
+import { baseExercise, exerciseId, makeStep, pick, ri } from './helpers';
 
 export function generateMat1Bach(topicId: string, level: DifficultyLevel): ExerciseInstance {
   switch (topicId) {
@@ -49,13 +49,7 @@ function generateAlgebra(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '1BACH',
-      blockId: 'b1-algebra',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Definición de logaritmo',
       statementLatex: `Calcula el logaritmo \(\log_{${base}} ${value}\) usando su definición como exponente.`,
       visualSpec: {
@@ -100,13 +94,7 @@ function generateAlgebra(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '1BACH',
-      blockId: 'b1-algebra',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Propiedad del logaritmo de un producto',
       statementLatex: String.raw`Calcula \(\log_2 32\), \(\log_2 4\) y, usando la propiedad del producto, \(\log_2(32\cdot 4)\).`,
       visualSpec: {
@@ -141,13 +129,7 @@ function generateAlgebra(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '1BACH',
-      blockId: 'b1-algebra',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Módulo de un número complejo',
       statementLatex: String.raw`Calcula el módulo del número complejo \(z = 3 + 4i\) y localízalo en el plano.`,
       visualSpec: {
@@ -184,13 +166,7 @@ function generateAlgebra(level: DifficultyLevel): ExerciseInstance {
     ),
   ];
   return {
-    id,
-    subjectId: 'MAT',
-    courseId: '1BACH',
-    blockId: 'b1-algebra',
-    topicId,
-    level,
-    source: 'generator',
+    ...baseExercise(topicId, level, id),
     title: 'Ecuación exponencial (tipo examen)',
     statementLatex: `Resuelve la ecuación exponencial \(${base}^x = ${value}\).`,
     visualSpec: {
@@ -229,13 +205,7 @@ function generateTrigonometria(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '1BACH',
-      blockId: 'b2-trigonometria',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Razones en la circunferencia goniométrica',
       statementLatex: String.raw`Usando la circunferencia goniométrica, calcula \(\sin 30°\) y \(\cos 60°\).`,
       visualSpec: {
@@ -280,13 +250,7 @@ function generateTrigonometria(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '1BACH',
-      blockId: 'b2-trigonometria',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Razones trigonométricas en un triángulo rectángulo',
       statementLatex:
         String.raw`En un triángulo rectángulo, el cateto opuesto a \(\alpha\) mide 3, el adyacente 4 y la hipotenusa 5. Calcula \(\sin\alpha\), \(\cos\alpha\) y \(\tan\alpha\).`,
@@ -332,13 +296,7 @@ function generateTrigonometria(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '1BACH',
-      blockId: 'b2-trigonometria',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Identidad fundamental de la trigonometría',
       statementLatex: String.raw`Si \(\sin x = 0.6\) y \(x\) es un ángulo agudo, calcula \(\cos x\) usando \(\sin^2 x + \cos^2 x = 1\).`,
       visualSpec: {
@@ -382,13 +340,7 @@ function generateTrigonometria(level: DifficultyLevel): ExerciseInstance {
     ),
   ];
   return {
-    id,
-    subjectId: 'MAT',
-    courseId: '1BACH',
-    blockId: 'b2-trigonometria',
-    topicId,
-    level,
-    source: 'generator',
+    ...baseExercise(topicId, level, id),
     title: 'Teorema del coseno (tipo examen)',
     statementLatex:
       'Dos lados de un triángulo miden 5 m cada uno y forman un ángulo de 60°. Calcula la longitud del tercer lado.',
@@ -432,13 +384,7 @@ function generateVectores(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '1BACH',
-      blockId: 'b3-vectores',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Módulo de un vector',
       statementLatex: `Calcula el módulo del vector \(\vec{v} = (${v.x}, ${v.y})\).`,
       visualSpec: {
@@ -483,13 +429,7 @@ function generateVectores(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '1BACH',
-      blockId: 'b3-vectores',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Producto escalar',
       statementLatex: String.raw`Calcula el producto escalar de \(\vec{u}=(1,2)\) y \(\vec{v}=(3,-1)\).`,
       visualSpec: {
@@ -544,13 +484,7 @@ function generateVectores(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '1BACH',
-      blockId: 'b3-vectores',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Ángulo entre dos vectores',
       statementLatex: String.raw`Calcula el ángulo que forman los vectores \(\vec{u}=(1,0)\) y \(\vec{v}=(1,1)\).`,
       visualSpec: {
@@ -594,13 +528,7 @@ function generateVectores(level: DifficultyLevel): ExerciseInstance {
     ),
   ];
   return {
-    id,
-    subjectId: 'MAT',
-    courseId: '1BACH',
-    blockId: 'b3-vectores',
-    topicId,
-    level,
-    source: 'generator',
+    ...baseExercise(topicId, level, id),
     title: 'Ecuación explícita de la recta (tipo examen)',
     statementLatex:
       String.raw`Halla la ecuación explícita de la recta que pasa por el punto \(P(1,2)\) y tiene vector director \(\vec{v}=(2,1)\).`,
@@ -650,13 +578,7 @@ function generateLimites(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '1BACH',
-      blockId: 'b4-limites',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Límite con indeterminación 0/0',
       statementLatex: String.raw`Calcula \(\lim_{x\to 2} \frac{x-2}{x^2-4}\).`,
       visualSpec: {
@@ -701,13 +623,7 @@ function generateLimites(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '1BACH',
-      blockId: 'b4-limites',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Límite por factorización',
       statementLatex: String.raw`Calcula \(\lim_{x\to 3} \frac{x^2-9}{x-3}\).`,
       visualSpec: {
@@ -752,13 +668,7 @@ function generateLimites(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '1BACH',
-      blockId: 'b4-limites',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Límite en el infinito de una función racional',
       statementLatex: String.raw`Calcula \(\lim_{x\to\infty} \frac{3x^2+2x+1}{x^2}\).`,
       visualSpec: {
@@ -802,13 +712,7 @@ function generateLimites(level: DifficultyLevel): ExerciseInstance {
     ),
   ];
   return {
-    id,
-    subjectId: 'MAT',
-    courseId: '1BACH',
-    blockId: 'b4-limites',
-    topicId,
-    level,
-    source: 'generator',
+    ...baseExercise(topicId, level, id),
     title: 'Límite con diferencia de cubos (tipo examen)',
     statementLatex: String.raw`Calcula \(\lim_{x\to 1} \frac{x^3-1}{x-1}\).`,
     visualSpec: {
@@ -847,13 +751,7 @@ function generateDerivadas(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '1BACH',
-      blockId: 'b5-derivadas',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Derivada de una potencia',
       statementLatex: String.raw`Deriva \(f(x) = x^2\) y calcula la pendiente de la curva en \(x=3\).`,
       visualSpec: {
@@ -898,13 +796,7 @@ function generateDerivadas(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '1BACH',
-      blockId: 'b5-derivadas',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Derivada de un polinomio',
       statementLatex: String.raw`Calcula la derivada de \(f(x) = 3x^2 + 2x - 5\).`,
       visualSpec: {
@@ -949,13 +841,7 @@ function generateDerivadas(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '1BACH',
-      blockId: 'b5-derivadas',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Regla del producto',
       statementLatex: String.raw`Deriva \(f(x) = (x+1)(x-2)\) usando la regla del producto.`,
       visualSpec: {
@@ -1012,13 +898,7 @@ function generateDerivadas(level: DifficultyLevel): ExerciseInstance {
     ),
   ];
   return {
-    id,
-    subjectId: 'MAT',
-    courseId: '1BACH',
-    blockId: 'b5-derivadas',
-    topicId,
-    level,
-    source: 'generator',
+    ...baseExercise(topicId, level, id),
     title: 'Recta tangente a una curva (tipo examen)',
     statementLatex: `Halla la ecuación de la recta tangente a la curva \(f(x)=x^2\) en el punto de abscisa \(x_0=${x0}\).`,
     visualSpec: {

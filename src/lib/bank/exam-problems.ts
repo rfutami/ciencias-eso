@@ -1,14 +1,8 @@
 import { DifficultyLevel, ExerciseInstance } from '@/types/exercise';
-import { makeStep } from '@/lib/generators/helpers';
+import { baseExercise, makeStep } from '@/lib/generators/helpers';
 
 const mat2EsoEcuaciones: ExerciseInstance = {
-  id: 'bank-mat-2eso-ecuaciones-4-a',
-  subjectId: 'MAT',
-  courseId: '2ESO',
-  blockId: 'b3-algebra',
-  topicId: 'mat-2eso-ecuaciones',
-  level: 4,
-  source: 'bank',
+  ...baseExercise('mat-2eso-ecuaciones', 4, 'bank-mat-2eso-ecuaciones-4-a', 'bank'),
   title: 'Problema de números (tipo examen)',
   statementLatex:
     'Halla el número que verifica que el triple del número menos 7 es igual a ese mismo número más 9.',
@@ -51,13 +45,7 @@ const mat2EsoEcuaciones: ExerciseInstance = {
 };
 
 const mat2EsoGeometria: ExerciseInstance = {
-  id: 'bank-mat-2eso-geometria-4-a',
-  subjectId: 'MAT',
-  courseId: '2ESO',
-  blockId: 'b4-geometria',
-  topicId: 'mat-2eso-geometria',
-  level: 4,
-  source: 'bank',
+  ...baseExercise('mat-2eso-geometria', 4, 'bank-mat-2eso-geometria-4-a', 'bank'),
   title: 'La cometa (tipo examen)',
   statementLatex:
     'Una cometa está sujeta por una cuerda de 13 m. La persona que la sujeta se encuentra a 5 m, medidos en horizontal, del punto del suelo situado justo bajo la cometa. ¿A qué altura vuela la cometa?',
@@ -110,13 +98,7 @@ const mat2EsoGeometria: ExerciseInstance = {
 };
 
 const mat1BachDerivadas: ExerciseInstance = {
-  id: 'bank-mat-1bach-derivadas-4-a',
-  subjectId: 'MAT',
-  courseId: '1BACH',
-  blockId: 'b5-derivadas',
-  topicId: 'mat-1bach-derivadas',
-  level: 4,
-  source: 'bank',
+  ...baseExercise('mat-1bach-derivadas', 4, 'bank-mat-1bach-derivadas-4-a', 'bank'),
   title: 'Recta tangente a una cúbica (tipo examen)',
   statementLatex: String.raw`Halla la ecuación de la recta tangente a la curva \(f(x) = x^3\) en el punto de abscisa \(x_0 = 1\).`,
   visualSpec: {
@@ -168,13 +150,7 @@ const mat1BachDerivadas: ExerciseInstance = {
 };
 
 const mat1BachLimites: ExerciseInstance = {
-  id: 'bank-mat-1bach-limites-4-a',
-  subjectId: 'MAT',
-  courseId: '1BACH',
-  blockId: 'b4-limites',
-  topicId: 'mat-1bach-limites',
-  level: 4,
-  source: 'bank',
+  ...baseExercise('mat-1bach-limites', 4, 'bank-mat-1bach-limites-4-a', 'bank'),
   title: 'Límite por factorización de un trinomio (tipo examen)',
   statementLatex: String.raw`Calcula \(\lim_{x\to 2} \frac{x^2-5x+6}{x-2}\).`,
   visualSpec: {
@@ -216,13 +192,7 @@ const mat1BachLimites: ExerciseInstance = {
 };
 
 const fyq1BachCinematica: ExerciseInstance = {
-  id: 'bank-fyq-1bach-cinematica-4-a',
-  subjectId: 'FYQ',
-  courseId: '1BACH',
-  blockId: 'b3-cinematica',
-  topicId: 'fyq-1bach-cinematica',
-  level: 4,
-  source: 'bank',
+  ...baseExercise('fyq-1bach-cinematica', 4, 'bank-fyq-1bach-cinematica-4-a', 'bank'),
   title: 'Frenada de un coche (tipo examen)',
   statementLatex:
     'Un coche circula a 72 km/h. Frena con aceleración constante de −2 m/s² hasta detenerse. Calcula: (a) la velocidad inicial en m/s, (b) el tiempo de frenada y (c) la distancia recorrida hasta parar.',
@@ -268,13 +238,7 @@ const fyq1BachCinematica: ExerciseInstance = {
 };
 
 const fyq1BachEstequiometria: ExerciseInstance = {
-  id: 'bank-fyq-1bach-estequiometria-4-a',
-  subjectId: 'FYQ',
-  courseId: '1BACH',
-  blockId: 'b2-estequiometria',
-  topicId: 'fyq-1bach-estequiometria',
-  level: 4,
-  source: 'bank',
+  ...baseExercise('fyq-1bach-estequiometria', 4, 'bank-fyq-1bach-estequiometria-4-a', 'bank'),
   title: 'Combustión del carbón (tipo examen)',
   statementLatex:
     String.raw`Al quemar carbón se produce dióxido de carbono según: \(\mathrm{C} + \mathrm{O_2} \to \mathrm{CO_2}\). Calcula la masa de \(\mathrm{CO_2}\) que se obtiene a partir de 12 g de C. Masas molares: \(M(\mathrm{C})=12\) g/mol, \(M(\mathrm{CO_2})=44\) g/mol.`,

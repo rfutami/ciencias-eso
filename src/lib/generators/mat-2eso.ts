@@ -1,5 +1,5 @@
 import { DifficultyLevel, ExerciseInstance, ExerciseStep } from '@/types/exercise';
-import { exerciseId, fmt, makeStep, pick, ri } from './helpers';
+import { baseExercise, exerciseId, fmt, makeStep, pick, ri } from './helpers';
 
 export function generateMat2Eso(topicId: string, level: DifficultyLevel): ExerciseInstance {
   switch (topicId) {
@@ -56,13 +56,7 @@ function generateNumeros(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '2ESO',
-      blockId: 'b1-numeros',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Suma de fracciones con distinto denominador',
       statementLatex: String.raw`Calcula la suma \(\frac{1}{2}+\frac{1}{4}\). Observa la barra de fracciones del lienzo.`,
       visualSpec: {
@@ -111,13 +105,7 @@ function generateNumeros(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '2ESO',
-      blockId: 'b1-numeros',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Operación combinada con fracciones',
       statementLatex: String.raw`Calcula paso a paso la operación combinada \(\frac{1}{2}+\frac{2}{3}\cdot\frac{3}{4}\).`,
       visualSpec: {
@@ -177,13 +165,7 @@ function generateNumeros(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '2ESO',
-      blockId: 'b1-numeros',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Operación combinada con resta y producto',
       statementLatex: String.raw`Calcula paso a paso \(\frac{3}{4}-\frac{1}{6}\cdot\frac{2}{3}\), simplificando el resultado.`,
       visualSpec: {
@@ -242,13 +224,7 @@ function generateNumeros(level: DifficultyLevel): ExerciseInstance {
     ),
   ];
   return {
-    id,
-    subjectId: 'MAT',
-    courseId: '2ESO',
-    blockId: 'b1-numeros',
-    topicId,
-    level,
-    source: 'generator',
+    ...baseExercise(topicId, level, id),
     title: 'Operación combinada con paréntesis (tipo examen)',
     statementLatex: String.raw`Resuelve paso a paso \(\left(\frac{1}{2}-\frac{1}{3}\right)\cdot\frac{6}{5}\), simplificando el resultado final.`,
     visualSpec: {
@@ -292,13 +268,7 @@ function generateProporcionalidad(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '2ESO',
-      blockId: 'b2-proporcionalidad',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Descuento porcentual en una compra',
       statementLatex: 'Un abrigo cuesta 80 €. En rebajas tiene un descuento del 20%. ¿Cuál es su precio final?',
       visualSpec: {
@@ -333,13 +303,7 @@ function generateProporcionalidad(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '2ESO',
-      blockId: 'b2-proporcionalidad',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Regla de tres directa',
       statementLatex: '3 kg de manzanas cuestan 4,50 €. ¿Cuánto cuestan 5 kg?',
       visualSpec: {
@@ -374,13 +338,7 @@ function generateProporcionalidad(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '2ESO',
-      blockId: 'b2-proporcionalidad',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Aumento porcentual: IVA',
       statementLatex: 'Un portátil cuesta 500 € sin IVA. Si el IVA es del 21%, ¿cuál es su precio final?',
       visualSpec: {
@@ -414,13 +372,7 @@ function generateProporcionalidad(level: DifficultyLevel): ExerciseInstance {
     ),
   ];
   return {
-    id,
-    subjectId: 'MAT',
-    courseId: '2ESO',
-    blockId: 'b2-proporcionalidad',
-    topicId,
-    level,
-    source: 'generator',
+    ...baseExercise(topicId, level, id),
     title: 'Proporcionalidad inversa (tipo examen)',
     statementLatex: '3 grifos llenan un depósito en 6 horas. ¿Cuánto tardarían 9 grifos en llenarlo?',
     visualSpec: {
@@ -469,13 +421,7 @@ function generateEcuaciones(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '2ESO',
-      blockId: 'b3-algebra',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Identidad notable: cuadrado de una suma',
       statementLatex: String.raw`Desarrolla la identidad notable \((x+3)^2\) usando la representación por áreas del lienzo.`,
       visualSpec: {
@@ -520,13 +466,7 @@ function generateEcuaciones(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '2ESO',
-      blockId: 'b3-algebra',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Ecuación de primer grado con paréntesis',
       statementLatex: String.raw`Resuelve la ecuación \(3(x+2)=21\).`,
       visualSpec: {
@@ -581,13 +521,7 @@ function generateEcuaciones(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '2ESO',
-      blockId: 'b3-algebra',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Ecuación con denominadores y signo negativo',
       statementLatex: String.raw`Resuelve la ecuación \(\frac{x+1}{2}-\frac{x-3}{3}=4\).`,
       visualSpec: {
@@ -641,13 +575,7 @@ function generateEcuaciones(level: DifficultyLevel): ExerciseInstance {
     ),
   ];
   return {
-    id,
-    subjectId: 'MAT',
-    courseId: '2ESO',
-    blockId: 'b3-algebra',
-    topicId,
-    level,
-    source: 'generator',
+    ...baseExercise(topicId, level, id),
     title: 'Ecuación de segundo grado completa (tipo examen)',
     statementLatex: `Resuelve la ecuación de segundo grado \(${equationLatex}\) y comprueba las soluciones en la gráfica.`,
     visualSpec: {
@@ -709,13 +637,7 @@ function generateGeometria(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '2ESO',
-      blockId: 'b4-geometria',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Pitágoras: calcular la hipotenusa',
       statementLatex: `En un triángulo rectángulo los catetos miden ${triangle.a} cm y ${triangle.b} cm. Calcula la hipotenusa.`,
       visualSpec: {
@@ -750,13 +672,7 @@ function generateGeometria(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '2ESO',
-      blockId: 'b4-geometria',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Pitágoras: calcular un cateto',
       statementLatex: 'La hipotenusa de un triángulo rectángulo mide 13 m y un cateto 5 m. Calcula el otro cateto.',
       visualSpec: {
@@ -811,13 +727,7 @@ function generateGeometria(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '2ESO',
-      blockId: 'b4-geometria',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Pitágoras con números mayores',
       statementLatex: 'Los catetos de un triángulo rectángulo miden 8 cm y 15 cm. Calcula la hipotenusa.',
       visualSpec: {
@@ -871,13 +781,7 @@ function generateGeometria(level: DifficultyLevel): ExerciseInstance {
     ),
   ];
   return {
-    id,
-    subjectId: 'MAT',
-    courseId: '2ESO',
-    blockId: 'b4-geometria',
-    topicId,
-    level,
-    source: 'generator',
+    ...baseExercise(topicId, level, id),
     title: 'Problema compuesto: escalera apoyada (tipo examen)',
     statementLatex:
       'Una escalera de 5 m está apoyada en una pared y su base queda a 3 m de la pared. ¿A qué altura sobre el suelo llega la escalera?',
@@ -917,13 +821,7 @@ function generateFunciones(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '2ESO',
-      blockId: 'b5-funciones',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Elementos de la recta',
       statementLatex: String.raw`Dada la recta \(y = 2x + 1\), identifica su pendiente y su ordenada en el origen usando la gráfica.`,
       visualSpec: {
@@ -958,13 +856,7 @@ function generateFunciones(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '2ESO',
-      blockId: 'b5-funciones',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Calcular la imagen de un punto',
       statementLatex: String.raw`Dada la función \(y = 3x - 2\), calcula el valor de \(y\) cuando \(x = 4\).`,
       visualSpec: {
@@ -1009,13 +901,7 @@ function generateFunciones(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'MAT',
-      courseId: '2ESO',
-      blockId: 'b5-funciones',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Ecuación de la recta por dos puntos',
       statementLatex: String.raw`Halla la ecuación de la recta que pasa por los puntos \(A(1,3)\) y \(B(2,5)\).`,
       visualSpec: {
@@ -1069,13 +955,7 @@ function generateFunciones(level: DifficultyLevel): ExerciseInstance {
     ),
   ];
   return {
-    id,
-    subjectId: 'MAT',
-    courseId: '2ESO',
-    blockId: 'b5-funciones',
-    topicId,
-    level,
-    source: 'generator',
+    ...baseExercise(topicId, level, id),
     title: 'Función lineal en un contexto real (tipo examen)',
     statementLatex:
       String.raw`Un taxi cobra 2 € de bajada de bandera y 1,5 € por kilómetro. Escribe la función del coste \(y\) según los km \(x\) y calcula cuánto cuesta un trayecto de 10 km.`,

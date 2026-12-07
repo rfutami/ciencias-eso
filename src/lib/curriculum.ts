@@ -12,6 +12,10 @@ export interface CurriculumTopic {
 
 const ALL_LEVELS: DifficultyLevel[] = [1, 2, 3, 4];
 
+export function getTopicMeta(topicId: string): CurriculumTopic | undefined {
+  return CURRICULUM_TOPICS.find((t) => t.id === topicId);
+}
+
 export const CURRICULUM_TOPICS: CurriculumTopic[] = [
   {
     id: 'mat-2eso-numeros',

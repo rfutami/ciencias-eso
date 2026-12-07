@@ -1,5 +1,5 @@
 import { DifficultyLevel, ExerciseInstance, ExerciseStep } from '@/types/exercise';
-import { exerciseId, makeStep } from './helpers';
+import { baseExercise, exerciseId, makeStep } from './helpers';
 
 export function generateFyq1Bach(topicId: string, level: DifficultyLevel): ExerciseInstance {
   switch (topicId) {
@@ -47,13 +47,7 @@ function generateFormulacion(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'FYQ',
-      courseId: '1BACH',
-      blockId: 'b1-formulacion',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Fórmula de un óxido por cruce de valencias',
       statementLatex:
         'El sodio forma un óxido con el oxígeno. Sabiendo que el Na tiene valencia 1 y el O valencia 2, escribe la fórmula del óxido de sodio.',
@@ -89,13 +83,7 @@ function generateFormulacion(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'FYQ',
-      courseId: '1BACH',
-      blockId: 'b1-formulacion',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Estado de oxidación en un óxido',
       statementLatex: String.raw`En el compuesto \(\mathrm{Fe_2O_3}\), calcula el estado de oxidación del hierro sabiendo que el O actúa con −2.`,
       visualSpec: {
@@ -146,13 +134,7 @@ function generateFormulacion(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'FYQ',
-      courseId: '1BACH',
-      blockId: 'b1-formulacion',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Formulación de un óxido metálico',
       statementLatex: 'Escribe la fórmula del óxido de aluminio sabiendo que el Al tiene valencia 3 y el O valencia 2.',
       visualSpec: {
@@ -196,13 +178,7 @@ function generateFormulacion(level: DifficultyLevel): ExerciseInstance {
     ),
   ];
   return {
-    id,
-    subjectId: 'FYQ',
-    courseId: '1BACH',
-    blockId: 'b1-formulacion',
-    topicId,
-    level,
-    source: 'generator',
+    ...baseExercise(topicId, level, id),
     title: 'Estado de oxidación en un oxoácido (tipo examen)',
     statementLatex: String.raw`En el \(\mathrm{H_2SO_4}\) (ácido sulfúrico), calcula el estado de oxidación del azufre. El H actúa con +1 y el O con −2.`,
     visualSpec: {
@@ -250,13 +226,7 @@ function generateEstequiometria(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'FYQ',
-      courseId: '1BACH',
-      blockId: 'b2-estequiometria',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Moles a partir de la masa',
       statementLatex: String.raw`Calcula los moles que hay en 36 g de agua, sabiendo que su masa molar es \(M = 18\) g/mol.`,
       visualSpec: {
@@ -293,13 +263,7 @@ function generateEstequiometria(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'FYQ',
-      courseId: '1BACH',
-      blockId: 'b2-estequiometria',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Masa a partir de los moles',
       statementLatex: String.raw`Calcula la masa de 2 mol de \(\mathrm{CO_2}\), sabiendo que su masa molar es \(M = 44\) g/mol.`,
       visualSpec: {
@@ -345,13 +309,7 @@ function generateEstequiometria(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'FYQ',
-      courseId: '1BACH',
-      blockId: 'b2-estequiometria',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Ecuación de los gases ideales',
       statementLatex:
         String.raw`Calcula los moles de un gas ideal sabiendo que \(P = 2\) atm, \(V = 12.3\) L y \(T = 300\) K. Usa \(R = 0.082\) atm·L/(mol·K).`,
@@ -399,13 +357,7 @@ function generateEstequiometria(level: DifficultyLevel): ExerciseInstance {
     ),
   ];
   return {
-    id,
-    subjectId: 'FYQ',
-    courseId: '1BACH',
-    blockId: 'b2-estequiometria',
-    topicId,
-    level,
-    source: 'generator',
+    ...baseExercise(topicId, level, id),
     title: 'Reactivo limitante (tipo examen)',
     statementLatex:
       String.raw`En la reacción \(2\,\mathrm{H_2} + \mathrm{O_2} \to 2\,\mathrm{H_2O}\) se hacen reaccionar 4 mol de \(\mathrm{H_2}\) con 3 mol de \(\mathrm{O_2}\). Determina el reactivo limitante y los moles de agua que se forman.`,
@@ -447,13 +399,7 @@ function generateCinematica(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'FYQ',
-      courseId: '1BACH',
-      blockId: 'b3-cinematica',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'MRU: distancia recorrida',
       statementLatex: 'Un coche circula a 20 m/s con velocidad constante. ¿Qué distancia recorre en 5 s?',
       visualSpec: {
@@ -490,13 +436,7 @@ function generateCinematica(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'FYQ',
-      courseId: '1BACH',
-      blockId: 'b3-cinematica',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'MRUA: velocidad final',
       statementLatex: 'Un coche parte del reposo y acelera a 3 m/s². ¿Qué velocidad alcanza a los 4 s?',
       visualSpec: {
@@ -533,13 +473,7 @@ function generateCinematica(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'FYQ',
-      courseId: '1BACH',
-      blockId: 'b3-cinematica',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Caída libre',
       statementLatex: String.raw`Se deja caer una piedra desde lo alto de un edificio. ¿Qué velocidad lleva a los 3 s de caída? Usa \(g = 10\) m/s².`,
       visualSpec: {
@@ -553,19 +487,23 @@ function generateCinematica(level: DifficultyLevel): ExerciseInstance {
   const v0 = 20;
   const angleDeg = 30;
   const g = 10;
-  const v0x = v0 * Math.cos((angleDeg * Math.PI) / 180);
-  const v0y = v0 * Math.sin((angleDeg * Math.PI) / 180);
-  const timeFlight = (2 * v0y) / g;
-  const range = v0x * timeFlight;
+  const v0x = Number((v0 * Math.cos((angleDeg * Math.PI) / 180)).toFixed(2));
+  const v0y = Number((v0 * Math.sin((angleDeg * Math.PI) / 180)).toFixed(2));
+  const timeFlight = Number(((2 * v0y) / g).toFixed(2));
+  const range = Number((v0x * timeFlight).toFixed(2));
+  const v0xStr = String(v0x);
+  const v0yStr = String(v0y);
+  const timeFlightStr = String(timeFlight);
+  const rangeStr = String(range);
   const steps: ExerciseStep[] = [
     makeStep(
       1,
       String.raw`Descompón la velocidad inicial: calcula la componente horizontal \(v_{0x} = v_0\cdot\cos 30°\).`,
       String.raw`\(v_{0x} = 20\cdot 0.866 = ?\)`,
       'value_with_unit',
-      ['17.32'],
+      [v0xStr],
       'La componente horizontal se calcula con el coseno del ángulo.',
-      String.raw`\(v_{0x}=20\cdot\cos 30°=20\cdot 0.866=17.32\) m/s.`,
+      String.raw`\(v_{0x}=20\cdot\cos 30°=20\cdot 0.866=${v0xStr}\) m/s.`,
       'componente_horizontal',
       { unit: 'm/s', unitOptions: ['m/s', 'km/h'] }
     ),
@@ -574,49 +512,43 @@ function generateCinematica(level: DifficultyLevel): ExerciseInstance {
       String.raw`Calcula la componente vertical \(v_{0y} = v_0\cdot\sin 30°\).`,
       String.raw`\(v_{0y} = 20\cdot 0.5 = ?\)`,
       'value_with_unit',
-      ['10'],
+      [v0yStr],
       'La componente vertical se calcula con el seno del ángulo.',
-      String.raw`\(v_{0y}=20\cdot\sin 30°=20\cdot 0.5=10\) m/s.`,
+      String.raw`\(v_{0y}=20\cdot\sin 30°=20\cdot 0.5=${v0yStr}\) m/s.`,
       'componente_vertical',
       { unit: 'm/s', unitOptions: ['m/s', 'km/h'] }
     ),
     makeStep(
       3,
       String.raw`Calcula el tiempo total de vuelo: \(t = \frac{2v_{0y}}{g}\).`,
-      String.raw`\(t = \frac{2\cdot 10}{10} = ?\)`,
+      String.raw`\(t = \frac{2\cdot ${v0yStr}}{${g}} = ?\)`,
       'value_with_unit',
-      ['2'],
+      [timeFlightStr],
       String.raw`El tiempo total de vuelo es el doble del tiempo de subida: \(t = 2v_{0y}/g\).`,
-      String.raw`\(t=\frac{2\cdot 10}{10}=2\) s.`,
+      String.raw`\(t=\frac{2\cdot ${v0yStr}}{${g}}=${timeFlightStr}\) s.`,
       'tiempo_vuelo',
       { unit: 's', unitOptions: ['s', 'min'] }
     ),
     makeStep(
       4,
       String.raw`Calcula el alcance horizontal: \(x = v_{0x}\cdot t\).`,
-      String.raw`\(x = 17.32\cdot 2 = ?\)`,
+      String.raw`\(x = ${v0xStr}\cdot ${timeFlightStr} = ?\)`,
       'value_with_unit',
-      ['34.64'],
+      [rangeStr],
       'El alcance es la componente horizontal multiplicada por el tiempo total de vuelo.',
-      String.raw`\(x=17.32\cdot 2=34.64\) m.`,
+      String.raw`\(x=${v0xStr}\cdot ${timeFlightStr}=${rangeStr}\) m.`,
       'alcance',
       { unit: 'm', unitOptions: ['m', 'km'] }
     ),
   ];
   return {
-    id,
-    subjectId: 'FYQ',
-    courseId: '1BACH',
-    blockId: 'b3-cinematica',
-    topicId,
-    level,
-    source: 'generator',
+    ...baseExercise(topicId, level, id),
     title: 'Tiro parabólico: descomposición de la velocidad (tipo examen)',
     statementLatex:
       String.raw`Se lanza un proyectil desde el suelo a 20 m/s con un ángulo de 30° sobre la horizontal (\(g = 10\) m/s²). Calcula \(v_{0x}\), \(v_{0y}\), el tiempo total de vuelo y el alcance.`,
     visualSpec: {
       type: 'kinematics_sim',
-      config: { type: 'projectile', v0, angleDeg, g, v0x: 17.32, v0y: 10, timeFlight: 2, range: 34.64 },
+      config: { type: 'projectile', v0, angleDeg, g, v0x, v0y, timeFlight, range },
     },
     steps,
   };
@@ -652,13 +584,7 @@ function generateDinamica(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'FYQ',
-      courseId: '1BACH',
-      blockId: 'b4-dinamica',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Peso de un cuerpo',
       statementLatex: String.raw`Calcula el peso de un cuerpo de 5 kg (\(g = 10\) m/s²).`,
       visualSpec: {
@@ -695,13 +621,7 @@ function generateDinamica(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'FYQ',
-      courseId: '1BACH',
-      blockId: 'b4-dinamica',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Segunda ley de Newton',
       statementLatex: 'Una fuerza horizontal actúa sobre un cuerpo de 4 kg y le produce una aceleración de 2 m/s². Calcula la fuerza.',
       visualSpec: {
@@ -738,13 +658,7 @@ function generateDinamica(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'FYQ',
-      courseId: '1BACH',
-      blockId: 'b4-dinamica',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Plano inclinado: descomposición del peso',
       statementLatex:
         String.raw`Un cuerpo de 2 kg está sobre un plano inclinado 30° sin rozamiento (\(g = 9.8\) m/s²). Calcula su peso y la componente del peso paralela al plano \(P_x\).`,
@@ -812,13 +726,7 @@ function generateDinamica(level: DifficultyLevel): ExerciseInstance {
     ),
   ];
   return {
-    id,
-    subjectId: 'FYQ',
-    courseId: '1BACH',
-    blockId: 'b4-dinamica',
-    topicId,
-    level,
-    source: 'generator',
+    ...baseExercise(topicId, level, id),
     title: 'Plano inclinado con rozamiento (tipo examen)',
     statementLatex:
       String.raw`Un bloque de 4 kg desciende por un plano inclinado 30° con coeficiente de rozamiento \(\mu = 0.2\) (\(g = 9.8\) m/s²). Calcula \(P\), \(P_x\), \(P_y\) y la aceleración del bloque (redondea a 2 decimales).`,
@@ -870,13 +778,7 @@ function generateEnergia(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'FYQ',
-      courseId: '1BACH',
-      blockId: 'b5-energia',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Energía cinética',
       statementLatex: 'Calcula la energía cinética de un cuerpo de 2 kg que se mueve a 3 m/s.',
       visualSpec: {
@@ -913,13 +815,7 @@ function generateEnergia(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'FYQ',
-      courseId: '1BACH',
-      blockId: 'b5-energia',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Energía potencial gravitatoria',
       statementLatex: String.raw`Calcula la energía potencial de un cuerpo de 3 kg situado a 4 m de altura (\(g = 10\) m/s²).`,
       visualSpec: {
@@ -965,13 +861,7 @@ function generateEnergia(level: DifficultyLevel): ExerciseInstance {
       ),
     ];
     return {
-      id,
-      subjectId: 'FYQ',
-      courseId: '1BACH',
-      blockId: 'b5-energia',
-      topicId,
-      level,
-      source: 'generator',
+      ...baseExercise(topicId, level, id),
       title: 'Trabajo de una fuerza con ángulo',
       statementLatex:
         'Una fuerza de 20 N desplaza un cuerpo 3 m formando un ángulo de 60° con el desplazamiento. Calcula el trabajo realizado.',
@@ -1018,13 +908,7 @@ function generateEnergia(level: DifficultyLevel): ExerciseInstance {
     ),
   ];
   return {
-    id,
-    subjectId: 'FYQ',
-    courseId: '1BACH',
-    blockId: 'b5-energia',
-    topicId,
-    level,
-    source: 'generator',
+    ...baseExercise(topicId, level, id),
     title: 'Conservación de la energía mecánica (tipo examen)',
     statementLatex:
       String.raw`Un cuerpo de 2 kg cae desde una altura de 5 m (\(g = 10\) m/s²). Despreciando el rozamiento, ¿con qué velocidad llega al suelo?`,
