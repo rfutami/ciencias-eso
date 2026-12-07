@@ -1,0 +1,54 @@
+'use client';
+
+import type { ComponentType } from 'react';
+import type { VisualSpecType } from '@/types/exercise';
+import FunctionPlot from './visuals/FunctionPlot';
+import GeometryTriangle from './visuals/GeometryTriangle';
+import TrigCircle from './visuals/TrigCircle';
+import VectorPlane from './visuals/VectorPlane';
+import FractionBars from './visuals/FractionBars';
+import AlgebraArea from './visuals/AlgebraArea';
+import FreeBodyDiagram from './visuals/FreeBodyDiagram';
+import KinematicsSim from './visuals/KinematicsSim';
+import ChemistryReaction from './visuals/ChemistryReaction';
+import ChemistryStructure from './visuals/ChemistryStructure';
+import EnergyBars from './visuals/EnergyBars';
+import { CanvasSvg, COLORS, type VisualProps } from './visuals/helpers';
+
+const REGISTRY: Record<VisualSpecType, ComponentType<VisualProps>> = {
+  function_plot: FunctionPlot,
+  geometry_triangle: GeometryTriangle,
+  trig_circle: TrigCircle,
+  vector_plane: VectorPlane,
+  fraction_bars: FractionBars,
+  algebra_area: AlgebraArea,
+  free_body_diagram: FreeBodyDiagram,
+  kinematics_sim: KinematicsSim,
+  chemistry_reaction: ChemistryReaction,
+  chemistry_structure: ChemistryStructure,
+  energy_bars: EnergyBars,
+};
+
+export interface VisualCanvasProps {
+  visualSpec: { type: VisualSpecType; config: Record<string, any> };
+  stepIndex: number;
+  totalSteps: number;
+}
+
+export default function VisualCanvas({ visualSpec, stepIndex, totalSteps }: VisualCanvasProps) {
+  const progress = totalSteps > 1 ? stepIndex / (totalSteps - 1) : 1;
+  const Renderer = REGISTRY[visualSpec.type];
+  return (
+    <div className="rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
+      {Renderer ? (
+        <Renderer config={visualSpec.config} progress={progress} />
+      ) : (
+        <CanvasSvg label="Visual">
+          <text x="200" y="150" fontSize="14" fill={COLORS.muted} textAnchor="middle">
+            Visual no disponible
+          </text>
+        </CanvasSvg>
+      )}
+    </div>
+  );
+}
