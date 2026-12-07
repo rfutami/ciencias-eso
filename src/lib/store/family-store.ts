@@ -63,11 +63,9 @@ export function loadState(): FamilyState {
         return getInitialFamilyState();
       }
     }
+    return getInitialFamilyState();
   }
-  if (memoryState) {
-    return memoryState;
-  }
-  return getInitialFamilyState();
+  return memoryState ?? getInitialFamilyState();
 }
 
 export function saveState(state: FamilyState): void {
