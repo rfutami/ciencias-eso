@@ -1,12 +1,13 @@
 'use client';
 
-import { Suspense, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams, useSearchParams } from 'next/navigation';
 import StepSolver from '@/components/StepSolver';
 import VisualCanvas from '@/components/VisualCanvas';
 import { getTopicMeta } from '@/lib/curriculum';
 import { getExerciseForTopic } from '@/lib/generators';
+import { pickExamProblem } from '@/lib/bank/exam-problems';
 import type { DifficultyLevel, ExerciseInstance } from '@/types/exercise';
 
 function parseLevel(raw: string | null): DifficultyLevel {
@@ -24,6 +25,10 @@ function readDefaultStudent(): string {
 
 function generateExercise(topicId: string, level: DifficultyLevel): ExerciseInstance | null {
   try {
+    if (level >= 3 && Math.random() < 0.5) {
+      const bankProblem = pickExamProblem(topicId, level);
+      if (bankProblem) return bankProblem;
+    }
     return getExerciseForTopic(topicId, level);
   } catch {
     return null;
@@ -38,13 +43,22 @@ function StudyContent() {
   const level = parseLevel(searchParams.get('level'));
   const student = searchParams.get('student') ?? readDefaultStudent();
 
-  const [exercise, setExercise] = useState<ExerciseInstance | null>(() =>
-    generateExercise(topicId, level)
-  );
+  const [mounted, setMounted] = useState(false);
+  const [exercise, setExercise] = useState<ExerciseInstance | null>(null);
   const [visualStep, setVisualStep] = useState(0);
   const [finished, setFinished] = useState(false);
 
   const topic = getTopicMeta(topicId);
+
+  useEffect(() => {
+    if (!mounted) {
+      // Generación solo en montaje: Math.random durante SSR/hidratación
+      // desincronizaría el marcado del servidor y del cliente.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setExercise(generateExercise(topicId, level));
+      setMounted(true);
+    }
+  }, [mounted, topicId, level]);
 
   function regenerate() {
     setExercise(generateExercise(topicId, level));
@@ -52,7 +66,7 @@ function StudyContent() {
     setFinished(false);
   }
 
-  if (!topic || !exercise) {
+  if (!topic) {
     return (
       <main className="mx-auto max-w-4xl px-4 py-16 text-center space-y-4">
         <h1 className="text-2xl font-bold text-rose-400">Tema no encontrado</h1>
@@ -62,6 +76,14 @@ function StudyContent() {
         <Link href="/" className="text-sky-300 underline underline-offset-4">
           ← Volver al catálogo
         </Link>
+      </main>
+    );
+  }
+
+  if (!mounted || !exercise) {
+    return (
+      <main className="mx-auto max-w-4xl px-4 py-16 text-center text-slate-400">
+        Cargando ejercicio…
       </main>
     );
   }
@@ -77,6 +99,11 @@ function StudyContent() {
           <p className="text-sm text-slate-400">
             Nivel {level} · {'⭐'.repeat(level)}
           </p>
+          {exercise.source === 'bank' ? (
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-600/40 px-3 py-1 text-xs font-semibold text-amber-300">
+              📚 Problema de examen
+            </span>
+          ) : null}
         </div>
       </header>
 

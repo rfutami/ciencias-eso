@@ -292,8 +292,12 @@ export const EXAM_PROBLEMS: ExerciseInstance[] = [
   fyq1BachEstequiometria,
 ];
 
-export function getExamProblem(topicId: string, level: DifficultyLevel): ExerciseInstance | undefined {
+export function pickExamProblem(topicId: string, level: DifficultyLevel): ExerciseInstance | undefined {
   const matches = EXAM_PROBLEMS.filter((problem) => problem.topicId === topicId && problem.level === level);
   if (matches.length === 0) return undefined;
   return matches[Math.floor(Math.random() * matches.length)];
+}
+
+export function getExamProblem(topicId: string, level: DifficultyLevel): ExerciseInstance | undefined {
+  return pickExamProblem(topicId, level);
 }
