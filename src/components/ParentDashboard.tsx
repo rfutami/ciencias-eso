@@ -129,6 +129,12 @@ const ERROR_LABELS: Record<string, string> = {
   precio_final: 'Precio final',
   termino_independiente: 'Término independiente',
   propiedad_distributiva: 'Propiedad distributiva',
+  cambio_unidades: 'Cambio de unidades',
+  distancia_frenado: 'Distancia de frenado',
+  tiempo_frenado: 'Tiempo de frenado',
+  planteamiento_ecuacion: 'Planteamiento de la ecuación',
+  pendiente_vector: 'Pendiente a partir del vector director',
+  raiz_cos: 'Raíz del coseno',
 };
 
 function humanLabel(errorTag: string): string {
@@ -177,16 +183,47 @@ function saveImportedExercises(exercises: ExerciseInstance[]): void {
   localStorage.setItem(IMPORTER_KEY, JSON.stringify(exercises));
 }
 
+const MS_PER_DAY = 86_400_000;
+
+function startOfLocalDay(iso: string): number {
+  const d = new Date(iso);
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+}
+
 function childStats(state: FamilyState, childId: string) {
   const logs = state.attemptLogs.filter((l) => l.studentId === childId);
   const completed = logs.filter((l) => l.completed);
-  const minutes = Math.round(logs.reduce((acc, l) => acc + l.durationSeconds, 0) / 60);
-  const today = new Date().toLocaleDateString('es-ES');
+  const now = new Date();
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const weekStart = todayStart - 6 * MS_PER_DAY;
+  const todayLogs = logs.filter((l) => startOfLocalDay(l.createdAt) === todayStart);
+  const weekLogs = logs.filter((l) => {
+    const s = startOfLocalDay(l.createdAt);
+    return s >= weekStart && s <= todayStart;
+  });
+  const minutesToday = Math.round(
+    todayLogs.reduce((acc, l) => acc + l.durationSeconds, 0) / 60
+  );
+  const minutesWeek = Math.round(
+    weekLogs.reduce((acc, l) => acc + l.durationSeconds, 0) / 60
+  );
   const todayCount = completed.filter(
-    (l) => new Date(l.createdAt).toLocaleDateString('es-ES') === today
+    (l) => startOfLocalDay(l.createdAt) === todayStart
   ).length;
+  const firstTryOk = completed.filter(
+    (l) => l.stepsLog.length > 0 && l.stepsLog[0].failedAttempts === 0
+  ).length;
+  const firstTryPct =
+    completed.length === 0 ? 0 : Math.round((100 * firstTryOk) / completed.length);
   const stars = state.profiles.find((p) => p.id === childId)?.stars ?? 0;
-  return { completed: completed.length, minutes, stars, todayCount };
+  return {
+    completed: completed.length,
+    minutesToday,
+    minutesWeek,
+    firstTryPct,
+    stars,
+    todayCount,
+  };
 }
 
 export default function ParentDashboard() {
@@ -286,8 +323,16 @@ export default function ParentDashboard() {
                   <dd className="text-2xl font-bold text-sky-300">{stats.completed}</dd>
                 </div>
                 <div className="rounded-lg bg-slate-800/70 p-3">
-                  <dt className="text-slate-400">Minutos estudiados</dt>
-                  <dd className="text-2xl font-bold text-sky-300">{stats.minutes}</dd>
+                  <dt className="text-slate-400">Acierto 1er intento</dt>
+                  <dd className="text-2xl font-bold text-emerald-400">{stats.firstTryPct}%</dd>
+                </div>
+                <div className="rounded-lg bg-slate-800/70 p-3">
+                  <dt className="text-slate-400">Minutos hoy</dt>
+                  <dd className="text-2xl font-bold text-sky-300">{stats.minutesToday}</dd>
+                </div>
+                <div className="rounded-lg bg-slate-800/70 p-3">
+                  <dt className="text-slate-400">Minutos esta semana</dt>
+                  <dd className="text-2xl font-bold text-sky-300">{stats.minutesWeek}</dd>
                 </div>
                 <div className="rounded-lg bg-slate-800/70 p-3">
                   <dt className="text-slate-400">Estrellas</dt>

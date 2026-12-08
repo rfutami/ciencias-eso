@@ -9,6 +9,7 @@ import {
   getState,
   recordExerciseAttempt,
   resetState,
+  type FamilyState,
 } from '@/lib/store/family-store';
 import type { ExerciseInstance } from '@/types/exercise';
 
@@ -151,6 +152,59 @@ describe('ParentDashboard', () => {
 
     expect(screen.getByText(/denominador_comun/)).toBeInTheDocument();
     expect(screen.getByText(/Denominador común/)).toBeInTheDocument();
+  });
+
+  it('muestra acierto al primer intento y tiempo de estudio hoy/esta semana', () => {
+    const attempt = (durationSeconds: number, failedAttempts: number, completed: boolean) =>
+      recordExerciseAttempt({
+        studentId: 'hijo-1bach',
+        subjectId: 'MAT',
+        courseId: '1BACH',
+        topicId: 'mat-1bach-trigonometria',
+        level: 1,
+        completed,
+        earnedStar: false,
+        durationSeconds,
+        stepsLog: [
+          {
+            stepNumber: 1,
+            failedAttempts,
+            usedHint: false,
+            usedExplanation: false,
+            errorTag: 'razon_seno',
+          },
+        ],
+      });
+
+    attempt(420, 0, true);
+    attempt(360, 1, true);
+    attempt(300, 1, true);
+    attempt(240, 0, true);
+    attempt(480, 0, true);
+    attempt(600, 0, false);
+
+    const raw = JSON.parse(
+      localStorage.getItem('insti-family-state-v1') as string
+    ) as FamilyState;
+    const daysAgo = (days: number) => {
+      const d = new Date();
+      d.setDate(d.getDate() - days);
+      return d.toISOString();
+    };
+    const offsets = [0, 0, 3, 3, 9, 0];
+    raw.attemptLogs.forEach((log, i) => {
+      log.createdAt = daysAgo(offsets[i]);
+    });
+    localStorage.setItem('insti-family-state-v1', JSON.stringify(raw));
+
+    render(<ParentDashboard />);
+
+    expect(screen.getAllByText('Minutos hoy').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('Minutos esta semana').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('23')).toBeInTheDocument();
+    expect(screen.getByText('32')).toBeInTheDocument();
+    expect(screen.getAllByText('Acierto 1er intento').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('60%')).toBeInTheDocument();
   });
 });
 
