@@ -20,6 +20,35 @@ function createId(): string {
   return 'id-' + Date.now() + '-' + Math.random().toString(36).slice(2, 9);
 }
 
+function startOfLocalDay(iso: string): number {
+  const d = new Date(iso);
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+}
+
+const MS_PER_DAY = 86_400_000;
+
+function updateStreak(
+  profile: StudentProfile,
+  lastCompletedAt: string | undefined,
+  nowIso: string
+): void {
+  if (!lastCompletedAt) {
+    profile.streakDays = 1;
+    return;
+  }
+  const diffDays = Math.round(
+    (startOfLocalDay(nowIso) - startOfLocalDay(lastCompletedAt)) / MS_PER_DAY
+  );
+  if (diffDays === 0) {
+    return;
+  }
+  if (diffDays === 1) {
+    profile.streakDays += 1;
+    return;
+  }
+  profile.streakDays = 1;
+}
+
 export function getInitialFamilyState(): FamilyState {
   return {
     profiles: [
@@ -53,12 +82,26 @@ export function getInitialFamilyState(): FamilyState {
   };
 }
 
+function hasValidShape(value: unknown): value is FamilyState {
+  if (typeof value !== 'object' || value === null) return false;
+  const candidate = value as Record<string, unknown>;
+  return (
+    Array.isArray(candidate.profiles) &&
+    Array.isArray(candidate.missions) &&
+    Array.isArray(candidate.attemptLogs)
+  );
+}
+
 export function loadState(): FamilyState {
   if (canUseStorage) {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       try {
-        return JSON.parse(raw) as FamilyState;
+        const parsed = JSON.parse(raw);
+        if (!hasValidShape(parsed)) {
+          return getInitialFamilyState();
+        }
+        return parsed as FamilyState;
       } catch {
         return getInitialFamilyState();
       }
@@ -125,6 +168,14 @@ export function recordExerciseAttempt(
       if (mission.completedCount >= mission.targetCount) {
         mission.status = 'completed';
       }
+    }
+
+    const profile = state.profiles.find((p) => p.id === input.studentId);
+    if (profile) {
+      const lastCompletedAt = state.attemptLogs
+        .filter((a) => a.id !== log.id && a.studentId === input.studentId && a.completed)
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0]?.createdAt;
+      updateStreak(profile, lastCompletedAt, log.createdAt);
     }
   }
 
