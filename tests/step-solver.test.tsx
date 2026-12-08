@@ -117,6 +117,21 @@ describe('StepSolver', () => {
     });
   });
 
+  it('emite el índice del último paso al completar para sincronizar el lienzo visual', () => {
+    const onStepChange = vi.fn();
+    render(<StepSolver exercise={exercise} studentId="test-student" onStepChange={onStepChange} />);
+
+    fireEvent.change(screen.getAllByRole('textbox')[0], { target: { value: '4' } });
+    fireEvent.click(screen.getByRole('button', { name: /Validar paso/ }));
+
+    fireEvent.change(screen.getAllByRole('textbox')[0], { target: { value: '7' } });
+    fireEvent.click(screen.getByRole('button', { name: /Validar paso/ }));
+
+    expect(screen.getByText('¡Ejercicio completado!')).toBeInTheDocument();
+    expect(onStepChange).toHaveBeenCalledTimes(2);
+    expect(onStepChange).toHaveBeenLastCalledWith(1);
+  });
+
   it('no otorga estrella si se usó la explicación en algún paso', () => {
     const onCompleted = vi.fn();
     render(<StepSolver exercise={exercise} studentId="test-student" onCompleted={onCompleted} />);

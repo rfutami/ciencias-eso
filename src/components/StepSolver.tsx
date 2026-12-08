@@ -104,6 +104,7 @@ export default function StepSolver({
     }
     if (idx >= exercise.steps.length - 1) {
       updateStep(idx, { status: 'done', errorMsg: null });
+      onStepChange?.(idx);
       finish();
       return;
     }
