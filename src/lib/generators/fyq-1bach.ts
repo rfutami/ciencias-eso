@@ -8,6 +8,7 @@ import {
   pick,
   subscriptDigits,
 } from './helpers';
+import { generateOrganica } from './organica';
 
 export function generateFyq1Bach(topicId: string, level: DifficultyLevel): ExerciseInstance {
   switch (topicId) {
@@ -15,6 +16,8 @@ export function generateFyq1Bach(topicId: string, level: DifficultyLevel): Exerc
       return generateFormulacion(level);
     case 'fyq-1bach-estequiometria':
       return generateEstequiometria(level);
+    case 'fyq-1bach-organica':
+      return generateOrganica(level);
     case 'fyq-1bach-cinematica':
       return generateCinematica(level);
     case 'fyq-1bach-dinamica':

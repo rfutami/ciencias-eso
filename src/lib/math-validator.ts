@@ -6,7 +6,9 @@ export function normalizeMathInput(raw: string): string {
     .replace(/\s+/g, '')
     .replace(/,/g, '.')
     .replace(/^[a-zA-Z₁₂₀]+\s*=\s*/, '')
-    .toLowerCase();
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
 }
 
 function parseNumericOrFraction(val: string): number | null {

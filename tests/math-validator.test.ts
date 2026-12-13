@@ -22,4 +22,9 @@ describe('math-validator', () => {
     expect(validateStepAnswer('20', ['20'], 'm/s', 'value_with_unit', 'm/s')).toBe(true);
     expect(validateStepAnswer('20', ['20'], 'm/s', 'value_with_unit', 'km/h')).toBe(false);
   });
+
+  it('ignora tildes y mayúsculas en nombres de compuestos', () => {
+    expect(normalizeMathInput('Ácido Etanoico')).toBe('acidoetanoico');
+    expect(validateStepAnswer('acido etanoico', ['Ácido etanoico'])).toBe(true);
+  });
 });

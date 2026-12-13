@@ -126,6 +126,16 @@ export const CURRICULUM_TOPICS: CurriculumTopic[] = [
     levels: ALL_LEVELS,
   },
   {
+    id: 'fyq-1bach-organica',
+    subjectId: 'FYQ',
+    courseId: '1BACH',
+    blockId: 'b3-organica',
+    name: 'Química Orgánica',
+    description:
+      'Grupos funcionales, nomenclatura y formulación de hidrocarburos, compuestos oxigenados y nitrogenados.',
+    levels: ALL_LEVELS,
+  },
+  {
     id: 'fyq-1bach-cinematica',
     subjectId: 'FYQ',
     courseId: '1BACH',

@@ -9,9 +9,13 @@ function oxidationLabel(oxidation: any): string {
 }
 
 export default function ChemistryStructure({ config, progress }: VisualProps) {
-  const formula = String(config.formula ?? '?');
+  const hasFormula = config.formula !== undefined && String(config.formula) !== '';
+  const formula = hasFormula ? String(config.formula) : '';
   const name = config.name !== undefined ? String(config.name) : null;
   const elements = Array.isArray(config.elements) ? config.elements : [];
+
+  const heading = hasFormula ? formula : (name ?? '?');
+  const headingSize = heading.length > 14 ? 26 : heading.length > 10 ? 32 : hasFormula ? 44 : 34;
 
   const rows = elements.filter((e) => e && e.symbol !== undefined);
   const W = 400;
@@ -19,10 +23,10 @@ export default function ChemistryStructure({ config, progress }: VisualProps) {
 
   return (
     <CanvasSvg width={W} height={H} label="Estructura química">
-      <text x={200} y={74} fontSize="44" fill={COLORS.accent} textAnchor="middle" fontWeight="bold" fontFamily="Georgia, serif">
-        {formula}
+      <text x={200} y={74} fontSize={headingSize} fill={COLORS.accent} textAnchor="middle" fontWeight="bold" fontFamily="Georgia, serif">
+        {heading}
       </text>
-      {name ? (
+      {hasFormula && name ? (
         <text x={200} y={104} fontSize="14" fill={COLORS.muted} textAnchor="middle">
           {name}
         </text>
