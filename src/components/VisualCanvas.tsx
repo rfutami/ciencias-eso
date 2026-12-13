@@ -13,6 +13,7 @@ import KinematicsSim from './visuals/KinematicsSim';
 import ChemistryReaction from './visuals/ChemistryReaction';
 import ChemistryStructure from './visuals/ChemistryStructure';
 import EnergyBars from './visuals/EnergyBars';
+import DivisibilityVisual from './visuals/DivisibilityVisual';
 import { CanvasSvg, COLORS, type VisualProps } from './visuals/helpers';
 
 const REGISTRY: Record<VisualSpecType, ComponentType<VisualProps>> = {
@@ -27,6 +28,7 @@ const REGISTRY: Record<VisualSpecType, ComponentType<VisualProps>> = {
   chemistry_reaction: ChemistryReaction,
   chemistry_structure: ChemistryStructure,
   energy_bars: EnergyBars,
+  divisibility: DivisibilityVisual,
 };
 
 export interface VisualCanvasProps {

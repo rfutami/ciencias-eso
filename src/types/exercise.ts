@@ -13,7 +13,8 @@ export type VisualSpecType =
   | 'kinematics_sim'
   | 'chemistry_reaction'
   | 'chemistry_structure'
-  | 'energy_bars';
+  | 'energy_bars'
+  | 'divisibility';
 
 export type StepInputType = 'number' | 'expression' | 'multi_value' | 'choice' | 'value_with_unit';
 

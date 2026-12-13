@@ -7,7 +7,7 @@ import StepSolver from '@/components/StepSolver';
 import VisualCanvas from '@/components/VisualCanvas';
 import { getTopicMeta } from '@/lib/curriculum';
 import { getExerciseForTopic } from '@/lib/generators';
-import { pickExamProblem } from '@/lib/bank/exam-problems';
+import { pickExamProblem, prefersBankProblem } from '@/lib/bank/exam-problems';
 import type { DifficultyLevel, ExerciseInstance } from '@/types/exercise';
 
 function parseLevel(raw: string | null): DifficultyLevel {
@@ -25,6 +25,10 @@ function readDefaultStudent(): string {
 
 function generateExercise(topicId: string, level: DifficultyLevel): ExerciseInstance | null {
   try {
+    if (prefersBankProblem(topicId, level)) {
+      const bankProblem = pickExamProblem(topicId, level);
+      if (bankProblem) return bankProblem;
+    }
     if (level >= 3 && Math.random() < 0.5) {
       const bankProblem = pickExamProblem(topicId, level);
       if (bankProblem) return bankProblem;
