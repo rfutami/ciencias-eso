@@ -11,6 +11,7 @@ import {
 import { generateOrganica } from './organica';
 import { generateEstatica } from './estatica';
 import { generateEstructura } from './estructura';
+import { generateReacciones } from './reacciones';
 
 export function generateFyq1Bach(topicId: string, level: DifficultyLevel): ExerciseInstance {
   switch (topicId) {
@@ -20,6 +21,8 @@ export function generateFyq1Bach(topicId: string, level: DifficultyLevel): Exerc
       return generateFormulacion(level);
     case 'fyq-1bach-estequiometria':
       return generateEstequiometria(level);
+    case 'fyq-1bach-reacciones':
+      return generateReacciones(level);
     case 'fyq-1bach-organica':
       return generateOrganica(level);
     case 'fyq-1bach-cinematica':

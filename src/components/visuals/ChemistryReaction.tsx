@@ -169,6 +169,88 @@ export default function ChemistryReaction({ config, progress }: VisualProps) {
     );
   }
 
+  if (kind === 'avogadro') {
+    const nMol = num(config.nMol, 1);
+    const substance = config.substance ? String(config.substance) : '';
+    const y = 70;
+    return (
+      <CanvasSvg height={240} label="Mol y número de Avogadro">
+        <defs>
+          <ArrowMarker id={id} color={COLORS.muted} />
+        </defs>
+        <Card x={24} y={y} w={130} lines={[`n = ${fmt(nMol)} mol`, ...(substance ? [substance] : [])]} />
+        <Card x={196} y={y} w={180} lines={['N_A = 6,022·10²³', 'partículas/mol']} highlight />
+        {shown(progress, 2, 3) ? <ArrowBetween x1={158} x2={192} y={y + 31} markerId={id} label="×" /> : null}
+        <text x="200" y="190" fontSize="13" fill={COLORS.muted} textAnchor="middle">
+          N = n · N_A
+        </text>
+      </CanvasSvg>
+    );
+  }
+
+  if (kind === 'dissolution') {
+    const solute = config.solute ? String(config.solute) : 'soluto';
+    const massG = num(config.massG, 0);
+    const molarMass = num(config.molarMass, 1);
+    const volumeL = num(config.volumeL, 1);
+    const nMol = num(config.nMol, massG / molarMass);
+    return (
+      <CanvasSvg height={250} label="Disolución y molaridad">
+        <defs>
+          <ArrowMarker id={id} color={COLORS.muted} />
+        </defs>
+        <path d="M 60 70 L 60 190 L 150 190 L 150 70" fill="none" stroke={COLORS.border} strokeWidth="2" />
+        <rect x={62} y={112} width={86} height={76} fill={COLORS.accent} fillOpacity="0.25" />
+        <text x={105} y={60} fontSize="11" fill={COLORS.muted} textAnchor="middle">
+          {`V = ${fmt(volumeL)} L`}
+        </text>
+        <text x={105} y={156} fontSize="11" fill={COLORS.highlight} textAnchor="middle">
+          {solute}
+        </text>
+        <Card x={190} y={66} w={180} lines={[`m = ${fmt(massG)} g`, `M = ${fmt(molarMass)} g/mol`]} />
+        {shown(progress, 1, 1) ? (
+          <Card x={190} y={150} w={180} lines={[`n = m/M = ${fmt(nMol)} mol`]} highlight />
+        ) : null}
+        <text x="200" y="236" fontSize="12" fill={COLORS.muted} textAnchor="middle">
+          Molaridad = n / V
+        </text>
+      </CanvasSvg>
+    );
+  }
+
+  if (kind === 'stoich_solution') {
+    const equation = config.equation ? String(config.equation) : '';
+    const molarity = num(config.molarity, 0);
+    const volumeMl = num(config.volumeMl, 0);
+    const nMol = num(config.nMol, 0);
+    const product = config.product ? String(config.product) : 'producto';
+    return (
+      <CanvasSvg height={260} label="Estequiometría con disolución">
+        <defs>
+          <ArrowMarker id={id} color={COLORS.muted} />
+        </defs>
+        <text x="200" y="42" fontSize="14" fill={COLORS.text} textAnchor="middle">
+          {equation}
+        </text>
+        <Card x={24} y={64} w={170} lines={[`V = ${fmt(volumeMl)} mL`, `M = ${fmt(molarity)} mol/L`]} />
+        {shown(progress, 1, 1) ? (
+          <g>
+            <ArrowBetween x1={198} x2={224} y={95} markerId={id} />
+            <Card x={228} y={64} w={148} lines={[`n = ${fmt(nMol)} mol`]} highlight />
+          </g>
+        ) : null}
+        {shown(progress, 1, 1) ? (
+          <text x="200" y="166" fontSize="13" fill={COLORS.muted} textAnchor="middle">
+            {`1 mol HCl → 1 mol ${product}`}
+          </text>
+        ) : null}
+        <text x="200" y="230" fontSize="12" fill={COLORS.highlight} textAnchor="middle">
+          m(producto) = n · M
+        </text>
+      </CanvasSvg>
+    );
+  }
+
   return (
     <CanvasSvg height={240} label="Reacción química">
       <text x="200" y="120" fontSize="14" fill={COLORS.muted} textAnchor="middle">

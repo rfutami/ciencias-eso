@@ -136,6 +136,16 @@ export const CURRICULUM_TOPICS: CurriculumTopic[] = [
     levels: ALL_LEVELS,
   },
   {
+    id: 'fyq-1bach-reacciones',
+    subjectId: 'FYQ',
+    courseId: '1BACH',
+    blockId: 'b2-reacciones',
+    name: 'Reacciones, Mol y Disoluciones',
+    description:
+      'Leyes ponderales y volumétricas, clasificación de reacciones, mol y Avogadro, disoluciones y molaridad.',
+    levels: ALL_LEVELS,
+  },
+  {
     id: 'fyq-1bach-organica',
     subjectId: 'FYQ',
     courseId: '1BACH',
