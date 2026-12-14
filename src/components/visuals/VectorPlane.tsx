@@ -7,6 +7,7 @@ export default function VectorPlane({ config, progress }: VisualProps) {
   const plot = makePlot(-6, 6, -6, 6, 400, 300);
   const idA = useSvgId('va');
   const idB = useSvgId('vb');
+  const idR = useSvgId('vr');
   const origin = { x: plot.x(0), y: plot.y(0) };
 
   const vecArrow = (v: { x: number; y: number }, color: string, markerId: string, label?: string) => {
@@ -155,6 +156,46 @@ export default function VectorPlane({ config, progress }: VisualProps) {
               {`${fmt(angleDeg)}°`}
             </text>
           </g>
+        ) : null}
+      </CanvasSvg>
+    );
+  }
+
+  if (kind === 'sum') {
+    const u = config.u ?? {};
+    const v = config.v ?? {};
+    const ux = num(u.x, 1);
+    const uy = num(u.y, 0);
+    const vx = num(v.x, 0);
+    const vy = num(v.y, 1);
+    const res = config.resultant ?? {};
+    const rx = num(res.x, ux + vx);
+    const ry = num(res.y, uy + vy);
+    const magnitude = num(config.magnitude, Math.hypot(rx, ry));
+    return (
+      <CanvasSvg label="Suma de vectores">
+        <defs>
+          <ArrowMarker id={idA} color={COLORS.accent} />
+          <ArrowMarker id={idB} color={COLORS.secondary} />
+          <ArrowMarker id={idR} color={COLORS.highlight} />
+        </defs>
+        <Frame plot={plot} xMin={-6} xMax={6} yMin={-6} yMax={6} />
+        {shown(progress, 2, 3) ? (
+          <g>
+            {vecArrow({ x: ux, y: uy }, COLORS.accent, idA, `F₁ = ${fmt(Math.hypot(ux, uy))} N`)}
+            {vecArrow({ x: vx, y: vy }, COLORS.secondary, idB, `F₂ = ${fmt(Math.hypot(vx, vy))} N`)}
+          </g>
+        ) : null}
+        {shown(progress, 3, 3) ? (
+          <Arrow
+            from={{ x: origin.x, y: origin.y }}
+            to={{ x: plot.x(rx), y: plot.y(ry) }}
+            color={COLORS.highlight}
+            markerId={idR}
+            label={`R = ${fmt(magnitude)} N`}
+            labelOffset={{ dx: 8, dy: -12 }}
+            fontSize={13}
+          />
         ) : null}
       </CanvasSvg>
     );

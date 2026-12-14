@@ -129,11 +129,141 @@ function InclinedPlaneDiagram({ config, progress }: VisualProps) {
   );
 }
 
+function LeverDiagram({ config, progress }: VisualProps) {
+  const idF = useSvgId('lvf');
+  const idF2 = useSvgId('lvf2');
+  const forceN = num(config.forceN, 20);
+  const otherForceN = num(config.otherForceN, 15);
+  const distanceM = Math.max(0.1, num(config.distanceM, 3));
+  const otherDistanceM = Math.max(0.1, num(config.otherDistanceM, 4));
+  const momentNm = num(config.momentNm, forceN * distanceM);
+  const fulcrumX = 200;
+  const barY = 150;
+  const scale = Math.min(34, 230 / (distanceM + otherDistanceM));
+  const leftX = fulcrumX - distanceM * scale;
+  const rightX = fulcrumX + otherDistanceM * scale;
+
+  return (
+    <CanvasSvg label="Momento de una fuerza y equilibrio">
+      <defs>
+        <ArrowMarker id={idF} color={COLORS.negative} />
+        <ArrowMarker id={idF2} color={COLORS.accent} />
+      </defs>
+      <line x1={leftX - 24} y1={barY} x2={rightX + 24} y2={barY} stroke={COLORS.muted} strokeWidth="6" strokeLinecap="round" />
+      <polygon points={`${fulcrumX - 12},${barY + 10} ${fulcrumX + 12},${barY + 10} ${fulcrumX},${barY - 8}`} fill={COLORS.highlight} />
+      {shown(progress, 2, 3) ? (
+        <Arrow from={{ x: leftX, y: barY }} to={{ x: leftX, y: barY + 68 }} color={COLORS.negative} markerId={idF} label={`F = ${fmt(forceN)} N`} labelOffset={{ dx: -44, dy: 12 }} fontSize={12} />
+      ) : null}
+      {shown(progress, 3, 3) ? (
+        <Arrow from={{ x: rightX, y: barY }} to={{ x: rightX, y: barY + 68 }} color={COLORS.accent} markerId={idF2} label={`F₂ = ${fmt(otherForceN)} N`} labelOffset={{ dx: 46, dy: 12 }} fontSize={12} />
+      ) : null}
+      <text x={(fulcrumX + leftX) / 2} y={barY - 12} fontSize="11" fill={COLORS.muted} textAnchor="middle">
+        {`d = ${fmt(distanceM)} m`}
+      </text>
+      <text x={(fulcrumX + rightX) / 2} y={barY - 12} fontSize="11" fill={COLORS.muted} textAnchor="middle">
+        {`d₂ = ${fmt(otherDistanceM)} m`}
+      </text>
+      <text x="200" y="278" fontSize="12" fill={COLORS.highlight} textAnchor="middle">
+        {`M = F·d = ${fmt(momentNm)} N·m`}
+      </text>
+    </CanvasSvg>
+  );
+}
+
+function GravityDiagram({ config, progress }: VisualProps) {
+  const idG1 = useSvgId('gg1');
+  const idG2 = useSvgId('gg2');
+  const m1 = num(config.m1, 1);
+  const m2 = num(config.m2, 1);
+  const distanceM = num(config.distanceM, 1);
+  const coefficient = num(config.coefficient, 1);
+  const cy = 150;
+  const leftX = 130;
+  const rightX = 270;
+  const r1 = 24;
+  const r2 = 30;
+
+  return (
+    <CanvasSvg label="Atracción gravitatoria">
+      <defs>
+        <ArrowMarker id={idG1} color={COLORS.accent} />
+        <ArrowMarker id={idG2} color={COLORS.secondary} />
+      </defs>
+      <circle cx={leftX} cy={cy} r={r1} fill={COLORS.card} stroke={COLORS.accent} strokeWidth="2" />
+      <circle cx={rightX} cy={cy} r={r2} fill={COLORS.card} stroke={COLORS.secondary} strokeWidth="2" />
+      <text x={leftX} y={cy + 4} fontSize="12" fill={COLORS.text} textAnchor="middle">
+        {`m₁`}
+      </text>
+      <text x={rightX} y={cy + 4} fontSize="12" fill={COLORS.text} textAnchor="middle">
+        {`m₂`}
+      </text>
+      <line x1={leftX + r1} y1={cy} x2={rightX - r2} y2={cy} stroke={COLORS.muted} strokeWidth="1.5" strokeDasharray="5 4" />
+      <text x={(leftX + rightX) / 2} y={cy + 18} fontSize="12" fill={COLORS.muted} textAnchor="middle">
+        {`r = ${fmt(distanceM)} m`}
+      </text>
+      {shown(progress, 2, 3) ? (
+        <Arrow from={{ x: leftX + r1, y: cy - 12 }} to={{ x: leftX + r1 + 46, y: cy - 12 }} color={COLORS.accent} markerId={idG1} label={`F`} labelOffset={{ dx: 4, dy: -10 }} fontSize={12} />
+      ) : null}
+      {shown(progress, 3, 3) ? (
+        <Arrow from={{ x: rightX - r2, y: cy - 12 }} to={{ x: rightX - r2 - 46, y: cy - 12 }} color={COLORS.secondary} markerId={idG2} label={`F`} labelOffset={{ dx: -16, dy: -10 }} fontSize={12} />
+      ) : null}
+      <text x={leftX} y={cy + 52} fontSize="11" fill={COLORS.accent} textAnchor="middle">
+        {`m₁ = ${fmt(m1)} kg`}
+      </text>
+      <text x={rightX} y={cy + 58} fontSize="11" fill={COLORS.secondary} textAnchor="middle">
+        {`m₂ = ${fmt(m2)} kg`}
+      </text>
+      <text x="200" y="272" fontSize="12" fill={COLORS.highlight} textAnchor="middle">
+        {`F = ${fmt(coefficient)}·G`}
+      </text>
+    </CanvasSvg>
+  );
+}
+
+function ImpulseDiagram({ config, progress }: VisualProps) {
+  const idP = useSvgId('impp');
+  const idF = useSvgId('impf');
+  const massKg = num(config.massKg, 1);
+  const speed = num(config.speed, 5);
+  const momentum = num(config.momentum, massKg * speed);
+  const timeS = num(config.timeS, 1);
+  const forceN = num(config.forceN, momentum / timeS);
+  const box = { x: 165, y: 140, w: 70, h: 52 };
+
+  return (
+    <CanvasSvg label="Momento lineal e impulso">
+      <defs>
+        <ArrowMarker id={idP} color={COLORS.accent} />
+        <ArrowMarker id={idF} color={COLORS.negative} />
+      </defs>
+      <rect x={box.x} y={box.y} width={box.w} height={box.h} rx="8" fill={COLORS.card} stroke={COLORS.accent} strokeWidth="2" />
+      <text x={box.x + box.w / 2} y={box.y + 30} fontSize="12" fill={COLORS.text} textAnchor="middle">
+        {`${fmt(massKg)} kg`}
+      </text>
+      {shown(progress, 2, 3) ? (
+        <Arrow from={{ x: box.x + box.w, y: box.y + box.h / 2 }} to={{ x: box.x + box.w + 84, y: box.y + box.h / 2 }} color={COLORS.accent} markerId={idP} label={`p = ${fmt(momentum)} kg·m/s`} labelOffset={{ dx: 0, dy: -12 }} fontSize={12} />
+      ) : null}
+      {shown(progress, 3, 3) ? (
+        <Arrow from={{ x: box.x, y: box.y + box.h / 2 }} to={{ x: box.x - 72, y: box.y + box.h / 2 }} color={COLORS.negative} markerId={idF} label={`F = ${fmt(forceN)} N`} labelOffset={{ dx: -6, dy: -12 }} fontSize={12} />
+      ) : null}
+      <text x="200" y="232" fontSize="11" fill={COLORS.muted} textAnchor="middle">
+        {`v = ${fmt(speed)} m/s · t = ${fmt(timeS)} s`}
+      </text>
+      <text x="200" y="274" fontSize="12" fill={COLORS.highlight} textAnchor="middle">
+        {`p = m·v   ·   F = Δp/t`}
+      </text>
+    </CanvasSvg>
+  );
+}
+
 export default function FreeBodyDiagram({ config, progress }: VisualProps) {
   const kind = config.type as string | undefined;
   if (kind === 'weight') return <WeightDiagram config={config} progress={progress} />;
   if (kind === 'second_law') return <SecondLawDiagram config={config} progress={progress} />;
   if (kind === 'inclined_plane') return <InclinedPlaneDiagram config={config} progress={progress} />;
+  if (kind === 'lever') return <LeverDiagram config={config} progress={progress} />;
+  if (kind === 'gravity') return <GravityDiagram config={config} progress={progress} />;
+  if (kind === 'impulse') return <ImpulseDiagram config={config} progress={progress} />;
   return (
     <CanvasSvg label="Diagrama de fuerzas">
       <text x="200" y="150" fontSize="14" fill={COLORS.muted} textAnchor="middle">

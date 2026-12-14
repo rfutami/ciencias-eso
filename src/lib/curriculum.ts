@@ -108,6 +108,16 @@ export const CURRICULUM_TOPICS: CurriculumTopic[] = [
     levels: ALL_LEVELS,
   },
   {
+    id: 'fyq-1bach-estructura',
+    subjectId: 'FYQ',
+    courseId: '1BACH',
+    blockId: 'b1-estructura',
+    name: 'Estructura de la Materia y Enlace',
+    description:
+      'Modelos atómicos, tabla periódica, configuración electrónica, isótopos, propiedades periódicas y enlace químico.',
+    levels: ALL_LEVELS,
+  },
+  {
     id: 'fyq-1bach-formulacion',
     subjectId: 'FYQ',
     courseId: '1BACH',
@@ -151,6 +161,16 @@ export const CURRICULUM_TOPICS: CurriculumTopic[] = [
     blockId: 'b4-dinamica',
     name: 'Dinámica: Leyes de Newton y Plano Inclinado',
     description: 'Leyes de Newton, peso y descomposición de fuerzas en planos inclinados.',
+    levels: ALL_LEVELS,
+  },
+  {
+    id: 'fyq-1bach-estatica',
+    subjectId: 'FYQ',
+    courseId: '1BACH',
+    blockId: 'b4-estatica',
+    name: 'Estática, Gravitación e Impulso',
+    description:
+      'Composición vectorial de fuerzas, momento de una fuerza, gravitación universal y momento lineal e impulso.',
     levels: ALL_LEVELS,
   },
   {

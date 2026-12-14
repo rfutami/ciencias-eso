@@ -9,9 +9,13 @@ import {
   subscriptDigits,
 } from './helpers';
 import { generateOrganica } from './organica';
+import { generateEstatica } from './estatica';
+import { generateEstructura } from './estructura';
 
 export function generateFyq1Bach(topicId: string, level: DifficultyLevel): ExerciseInstance {
   switch (topicId) {
+    case 'fyq-1bach-estructura':
+      return generateEstructura(level);
     case 'fyq-1bach-formulacion':
       return generateFormulacion(level);
     case 'fyq-1bach-estequiometria':
@@ -22,6 +26,8 @@ export function generateFyq1Bach(topicId: string, level: DifficultyLevel): Exerc
       return generateCinematica(level);
     case 'fyq-1bach-dinamica':
       return generateDinamica(level);
+    case 'fyq-1bach-estatica':
+      return generateEstatica(level);
     case 'fyq-1bach-energia':
       return generateEnergia(level);
     default:
