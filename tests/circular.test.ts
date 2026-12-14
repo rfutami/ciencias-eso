@@ -1,0 +1,49 @@
+import { describe, it, expect } from 'vitest';
+import { getTopicMeta } from '@/lib/curriculum';
+import { getExerciseForTopic } from '@/lib/generators';
+import { generateCircular } from '@/lib/generators/circular';
+import { validateStepAnswer } from '@/lib/math-validator';
+
+describe('generador de cinemática circular y vectorial (FyQ 1.º Bach)', () => {
+  it('el tema existe en el currículo', () => {
+    const meta = getTopicMeta('fyq-1bach-circular');
+    expect(meta).toBeDefined();
+    expect(meta!.subjectId).toBe('FYQ');
+    expect(meta!.courseId).toBe('1BACH');
+  });
+
+  it('genera ejercicios válidos y autoverificables en los 4 niveles', () => {
+    for (const level of [1, 2, 3, 4] as const) {
+      const exercise = generateCircular(level);
+      expect(exercise.topicId).toBe('fyq-1bach-circular');
+      expect(exercise.source).toBe('generator');
+      expect(exercise.level).toBe(level);
+      expect(exercise.steps.length).toBeGreaterThanOrEqual(2);
+
+      for (const step of exercise.steps) {
+        expect(step.expectedAnswers.length).toBeGreaterThan(0);
+        const firstExpected = step.expectedAnswers[0];
+        const isValid = validateStepAnswer(
+          firstExpected,
+          step.expectedAnswers,
+          step.unit,
+          step.inputType,
+          step.unit
+        );
+        expect(isValid).toBe(true);
+
+        if (step.inputType === 'value_with_unit') {
+          expect(step.unit).toBeDefined();
+          if (step.unitOptions) {
+            expect(step.unitOptions).toContain(step.unit);
+          }
+        }
+      }
+    }
+  });
+
+  it('está conectado en getExerciseForTopic', () => {
+    const exercise = getExerciseForTopic('fyq-1bach-circular', 2);
+    expect(exercise.topicId).toBe('fyq-1bach-circular');
+  });
+});

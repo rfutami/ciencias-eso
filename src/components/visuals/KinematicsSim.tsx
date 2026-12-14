@@ -148,12 +148,73 @@ function ProjectileSim({ config, progress }: VisualProps) {
   );
 }
 
+function CircularSim({ config, progress }: VisualProps) {
+  const idV = useSvgId('cv');
+  const idA = useSvgId('ca');
+  const radiusM = num(config.radiusM, 1);
+  const cx = 200;
+  const cy = 150;
+  const orbitR = 78;
+  const angle = -Math.PI / 4;
+  const px = cx + orbitR * Math.cos(angle);
+  const py = cy + orbitR * Math.sin(angle);
+  const tx = -Math.sin(angle);
+  const ty = Math.cos(angle);
+  const ax = -Math.cos(angle);
+  const ay = -Math.sin(angle);
+
+  return (
+    <CanvasSvg label="Movimiento circular uniforme">
+      <defs>
+        <ArrowMarker id={idV} color={COLORS.highlight} />
+        <ArrowMarker id={idA} color={COLORS.negative} />
+      </defs>
+      <circle cx={cx} cy={cy} r={orbitR} fill="none" stroke={COLORS.border} strokeWidth="1.5" strokeDasharray="6 4" />
+      <circle cx={cx} cy={cy} r={4} fill={COLORS.muted} />
+      <line x1={cx} y1={cy} x2={px} y2={py} stroke={COLORS.muted} strokeWidth="1.5" strokeDasharray="4 3" />
+      <text x={(cx + px) / 2} y={(cy + py) / 2 - 8} fontSize="11" fill={COLORS.muted} textAnchor="middle">
+        {`r = ${fmt(radiusM)} m`}
+      </text>
+      <circle cx={px} cy={py} r={7} fill={COLORS.accent} />
+      {shown(progress, 2, 3) ? (
+        <Arrow
+          from={{ x: px, y: py }}
+          to={{ x: px + tx * 56, y: py + ty * 56 }}
+          color={COLORS.highlight}
+          markerId={idV}
+          label="v"
+          labelOffset={{ dx: 6, dy: -8 }}
+          fontSize={12}
+        />
+      ) : null}
+      {shown(progress, 3, 3) ? (
+        <Arrow
+          from={{ x: px, y: py }}
+          to={{ x: px + ax * 46, y: py + ay * 46 }}
+          color={COLORS.negative}
+          markerId={idA}
+          label="a_c"
+          labelOffset={{ dx: 6, dy: 12 }}
+          fontSize={12}
+        />
+      ) : null}
+      <text x={cx} y={cy - 10} fontSize="11" fill={COLORS.muted} textAnchor="middle">
+        ω
+      </text>
+      <text x="200" y="284" fontSize="12" fill={COLORS.muted} textAnchor="middle">
+        MCU: trayectoria circular
+      </text>
+    </CanvasSvg>
+  );
+}
+
 export default function KinematicsSim({ config, progress }: VisualProps) {
   const kind = config.type as string | undefined;
   if (kind === 'mru') return <MruSim config={config} progress={progress} />;
   if (kind === 'mrua') return <MruaSim config={config} progress={progress} />;
   if (kind === 'free_fall') return <FreeFallSim config={config} progress={progress} />;
   if (kind === 'projectile') return <ProjectileSim config={config} progress={progress} />;
+  if (kind === 'circular') return <CircularSim config={config} progress={progress} />;
   return (
     <CanvasSvg label="Cinemática">
       <text x="200" y="150" fontSize="14" fill={COLORS.muted} textAnchor="middle">

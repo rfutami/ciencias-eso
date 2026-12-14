@@ -12,6 +12,7 @@ import { generateOrganica } from './organica';
 import { generateEstatica } from './estatica';
 import { generateEstructura } from './estructura';
 import { generateReacciones } from './reacciones';
+import { generateCircular } from './circular';
 
 export function generateFyq1Bach(topicId: string, level: DifficultyLevel): ExerciseInstance {
   switch (topicId) {
@@ -27,6 +28,8 @@ export function generateFyq1Bach(topicId: string, level: DifficultyLevel): Exerc
       return generateOrganica(level);
     case 'fyq-1bach-cinematica':
       return generateCinematica(level);
+    case 'fyq-1bach-circular':
+      return generateCircular(level);
     case 'fyq-1bach-dinamica':
       return generateDinamica(level);
     case 'fyq-1bach-estatica':

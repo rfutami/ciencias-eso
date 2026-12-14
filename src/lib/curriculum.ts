@@ -165,6 +165,16 @@ export const CURRICULUM_TOPICS: CurriculumTopic[] = [
     levels: ALL_LEVELS,
   },
   {
+    id: 'fyq-1bach-circular',
+    subjectId: 'FYQ',
+    courseId: '1BACH',
+    blockId: 'b3-cinematica-ii',
+    name: 'Cinemática Circular y Vectorial',
+    description:
+      'Movimiento circular uniforme, magnitudes angulares, velocidad y aceleración centrípeta y cinemática vectorial.',
+    levels: ALL_LEVELS,
+  },
+  {
     id: 'fyq-1bach-dinamica',
     subjectId: 'FYQ',
     courseId: '1BACH',
