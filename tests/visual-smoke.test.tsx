@@ -38,6 +38,7 @@ describe('visuals: todos los configs de los generadores renderizan sin fallar', 
       'fyq-1bach-estructura',
       'fyq-1bach-reacciones',
       'fyq-1bach-circular',
+      'fyq-1bach-termodinamica',
     ]) {
       for (const level of [1, 2, 3, 4] as const) {
         const exercise = getExerciseForTopic(topicId, level);

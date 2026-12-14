@@ -202,4 +202,13 @@ export const CURRICULUM_TOPICS: CurriculumTopic[] = [
     description: 'Energía cinética y potencial, trabajo y conservación de la energía.',
     levels: ALL_LEVELS,
   },
+  {
+    id: 'fyq-1bach-termodinamica',
+    subjectId: 'FYQ',
+    courseId: '1BACH',
+    blockId: 'b5-energia-ii',
+    name: 'Potencia, Rendimiento y Termodinámica',
+    description: 'Trabajo y potencia, consumo eléctrico y rendimiento, calor específico y equilibrio térmico.',
+    levels: ALL_LEVELS,
+  },
 ];

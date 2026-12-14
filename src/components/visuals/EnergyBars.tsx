@@ -69,6 +69,76 @@ function buildStates(config: Record<string, any>): StateBar[] {
     ];
   }
 
+  if (kind === 'power') {
+    const workJ = num(config.workJ, 0);
+    const timeS = num(config.timeS, 1);
+    const powerW = num(config.powerW, workJ / Math.max(timeS, 1));
+    return [
+      {
+        title: 'Trabajo',
+        caption: `W = F·d = ${fmt(workJ)} J`,
+        segments: [{ label: 'W', value: workJ, color: COLORS.secondary }],
+      },
+      {
+        title: 'Potencia',
+        caption: `P = W/t = ${fmt(workJ)}/${fmt(timeS)} = ${fmt(powerW)} W`,
+        segments: [{ label: 'P', value: powerW, color: COLORS.highlight }],
+      },
+    ];
+  }
+
+  if (kind === 'electric') {
+    const energyKwh = num(config.energyKwh, 0);
+    const usefulKwh = num(config.usefulKwh, 0);
+    const efficiencyPct = num(config.efficiencyPct, 0);
+    return [
+      {
+        title: 'Energía consumida',
+        caption: `E = P·t = ${fmt(energyKwh)} kWh`,
+        segments: [{ label: 'E total', value: energyKwh, color: COLORS.accent }],
+      },
+      {
+        title: 'Energía útil',
+        caption: `Rendimiento = ${fmt(efficiencyPct)} %`,
+        segments: [{ label: 'E útil', value: usefulKwh, color: COLORS.positive }],
+      },
+    ];
+  }
+
+  if (kind === 'heat') {
+    const massKg = num(config.massKg, 1);
+    const deltaT = num(config.deltaT, 0);
+    const heatJ = num(config.heatJ, 0);
+    return [
+      {
+        title: 'Calor transferido',
+        caption: `Q = m·c·ΔT = ${fmt(massKg)}·4180·${fmt(deltaT)} = ${fmt(heatJ)} J`,
+        segments: [{ label: 'Q', value: heatJ, color: COLORS.highlight }],
+      },
+    ];
+  }
+
+  if (kind === 'thermal_equilibrium') {
+    const m1 = num(config.m1, 1);
+    const t1 = num(config.t1, 0);
+    const m2 = num(config.m2, 1);
+    const t2 = num(config.t2, 0);
+    const tf = num(config.tf, 0);
+    const heatJ = num(config.heatJ, 0);
+    return [
+      {
+        title: `Agua caliente (${fmt(m1)} kg)`,
+        caption: `T1 = ${fmt(t1)} °C → Tf = ${fmt(tf)} °C (cede calor)`,
+        segments: [{ label: 'T1', value: t1, color: COLORS.negative }],
+      },
+      {
+        title: `Agua fría (${fmt(m2)} kg)`,
+        caption: `T2 = ${fmt(t2)} °C → Tf = ${fmt(tf)} °C · Q = ${fmt(heatJ)} J`,
+        segments: [{ label: 'T2', value: t2, color: COLORS.accent }],
+      },
+    ];
+  }
+
   return [
     {
       title: 'Energía',

@@ -13,6 +13,7 @@ import { generateEstatica } from './estatica';
 import { generateEstructura } from './estructura';
 import { generateReacciones } from './reacciones';
 import { generateCircular } from './circular';
+import { generateTermodinamica } from './termodinamica';
 
 export function generateFyq1Bach(topicId: string, level: DifficultyLevel): ExerciseInstance {
   switch (topicId) {
@@ -36,6 +37,8 @@ export function generateFyq1Bach(topicId: string, level: DifficultyLevel): Exerc
       return generateEstatica(level);
     case 'fyq-1bach-energia':
       return generateEnergia(level);
+    case 'fyq-1bach-termodinamica':
+      return generateTermodinamica(level);
     default:
       throw new Error(`Tema de 1BACH FYQ desconocido: ${topicId}`);
   }
