@@ -13,6 +13,8 @@ import {
   ri,
 } from './helpers';
 
+import { generateEstadistica } from './estadistica';
+
 export function generateMat2Eso(topicId: string, level: DifficultyLevel): ExerciseInstance {
   switch (topicId) {
     case 'mat-2eso-numeros':
@@ -25,6 +27,8 @@ export function generateMat2Eso(topicId: string, level: DifficultyLevel): Exerci
       return generateGeometria(level);
     case 'mat-2eso-funciones':
       return generateFunciones(level);
+    case 'mat-2eso-estadistica':
+      return generateEstadistica(level);
     default:
       throw new Error(`Tema de 2ESO desconocido: ${topicId}`);
   }

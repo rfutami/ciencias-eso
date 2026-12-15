@@ -15,7 +15,8 @@ export type VisualSpecType =
   | 'chemistry_structure'
   | 'energy_bars'
   | 'divisibility'
-  | 'atom';
+  | 'atom'
+  | 'statistics';
 
 export type StepInputType = 'number' | 'expression' | 'multi_value' | 'choice' | 'value_with_unit';
 

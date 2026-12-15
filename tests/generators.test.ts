@@ -5,14 +5,14 @@ import { validateStepAnswer } from '@/lib/math-validator';
 import { EXAM_PROBLEMS, getExamProblem } from '@/lib/bank/exam-problems';
 
 describe('Catálogo Curricular y Generadores Híbridos', () => {
-  it('incluye los 21 bloques curriculares (5 Mates 2ESO, 5 Mates 1BACH, 11 FyQ 1BACH)', () => {
+  it('incluye los 22 bloques curriculares (6 Mates 2ESO, 5 Mates 1BACH, 11 FyQ 1BACH)', () => {
     const mat2eso = CURRICULUM_TOPICS.filter((t) => t.courseId === '2ESO' && t.subjectId === 'MAT');
     const mat1bach = CURRICULUM_TOPICS.filter((t) => t.courseId === '1BACH' && t.subjectId === 'MAT');
     const fyq1bach = CURRICULUM_TOPICS.filter((t) => t.courseId === '1BACH' && t.subjectId === 'FYQ');
 
-    expect(CURRICULUM_TOPICS.length).toBe(21);
-    expect(new Set(CURRICULUM_TOPICS.map((t) => t.id)).size).toBe(21);
-    expect(mat2eso.length).toBeGreaterThanOrEqual(5);
+    expect(CURRICULUM_TOPICS.length).toBe(22);
+    expect(new Set(CURRICULUM_TOPICS.map((t) => t.id)).size).toBe(22);
+    expect(mat2eso.length).toBeGreaterThanOrEqual(6);
     expect(mat1bach.length).toBeGreaterThanOrEqual(5);
     expect(fyq1bach.length).toBeGreaterThanOrEqual(11);
   });

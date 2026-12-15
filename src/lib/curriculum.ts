@@ -63,6 +63,16 @@ export const CURRICULUM_TOPICS: CurriculumTopic[] = [
     levels: ALL_LEVELS,
   },
   {
+    id: 'mat-2eso-estadistica',
+    subjectId: 'MAT',
+    courseId: '2ESO',
+    blockId: 'b6-estadistica',
+    name: 'Estadística y Probabilidad',
+    description:
+      'Variables y frecuencias, gráficos, media/mediana/moda/rango y probabilidad con la regla de Laplace.',
+    levels: ALL_LEVELS,
+  },
+  {
     id: 'mat-1bach-algebra',
     subjectId: 'MAT',
     courseId: '1BACH',

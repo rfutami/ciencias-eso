@@ -15,6 +15,7 @@ import ChemistryStructure from './visuals/ChemistryStructure';
 import EnergyBars from './visuals/EnergyBars';
 import DivisibilityVisual from './visuals/DivisibilityVisual';
 import AtomVisual from './visuals/AtomVisual';
+import StatisticsVisual from './visuals/StatisticsVisual';
 import { CanvasSvg, COLORS, type VisualProps } from './visuals/helpers';
 
 const REGISTRY: Record<VisualSpecType, ComponentType<VisualProps>> = {
@@ -31,6 +32,7 @@ const REGISTRY: Record<VisualSpecType, ComponentType<VisualProps>> = {
   energy_bars: EnergyBars,
   divisibility: DivisibilityVisual,
   atom: AtomVisual,
+  statistics: StatisticsVisual,
 };
 
 export interface VisualCanvasProps {
