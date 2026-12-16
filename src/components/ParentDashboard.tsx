@@ -11,6 +11,7 @@ import {
   type FamilyState,
 } from '@/lib/store/family-store';
 import type { DifficultyLevel, ExerciseInstance } from '@/types/exercise';
+import KawaiiMascot from '@/components/KawaiiMascot';
 
 const CHILD_IDS = ['hijo-2eso', 'hijo-1bach'] as const;
 
@@ -301,9 +302,12 @@ export default function ParentDashboard() {
 
   return (
     <div className="space-y-8">
-      <header className="space-y-2">
-        <h1 className="text-3xl font-bold text-sky-300">👨 Panel del Padre</h1>
-        <p className="text-slate-400">Resumen de progreso, atascos y misiones de tus hijos.</p>
+      <header className="kawaii-card flex flex-wrap items-center gap-4 p-6">
+        <KawaiiMascot variant="cloud" size={72} />
+        <div className="space-y-1">
+          <h1 className="kawaii-title text-3xl text-plum">👨 Panel del Padre</h1>
+          <p className="text-plum-soft">Resumen de progreso, atascos y misiones de tus hijos.</p>
+        </div>
       </header>
 
       <section className="grid gap-4 md:grid-cols-2">
@@ -311,32 +315,32 @@ export default function ParentDashboard() {
           const profile = state.profiles.find((p) => p.id === childId);
           const stats = childStats(state, childId);
           return (
-            <div key={childId} className="rounded-2xl bg-slate-900 border border-slate-800 p-6 space-y-3">
-              <h2 className="text-xl font-bold text-slate-100">{profile?.name ?? childId}</h2>
+            <div key={childId} className="kawaii-card p-6 space-y-3">
+              <h2 className="kawaii-title text-xl text-plum">{profile?.name ?? childId}</h2>
               <dl className="grid grid-cols-2 gap-3 text-sm">
-                <div className="rounded-lg bg-slate-800/70 p-3">
-                  <dt className="text-slate-400">Ejercicios hoy</dt>
-                  <dd className="text-2xl font-bold text-emerald-400">{stats.todayCount}</dd>
+                <div className="rounded-2xl bg-purple-50/70 border-2 border-purple-100 p-3">
+                  <dt className="text-plum-soft">Ejercicios hoy</dt>
+                  <dd className="text-2xl font-bold text-emerald-600">{stats.todayCount}</dd>
                 </div>
-                <div className="rounded-lg bg-slate-800/70 p-3">
-                  <dt className="text-slate-400">Ejercicios totales</dt>
-                  <dd className="text-2xl font-bold text-sky-300">{stats.completed}</dd>
+                <div className="rounded-2xl bg-purple-50/70 border-2 border-purple-100 p-3">
+                  <dt className="text-plum-soft">Ejercicios totales</dt>
+                  <dd className="text-2xl font-bold text-purple-700">{stats.completed}</dd>
                 </div>
-                <div className="rounded-lg bg-slate-800/70 p-3">
-                  <dt className="text-slate-400">Acierto 1er intento</dt>
-                  <dd className="text-2xl font-bold text-emerald-400">{stats.firstTryPct}%</dd>
+                <div className="rounded-2xl bg-purple-50/70 border-2 border-purple-100 p-3">
+                  <dt className="text-plum-soft">Acierto 1er intento</dt>
+                  <dd className="text-2xl font-bold text-emerald-600">{stats.firstTryPct}%</dd>
                 </div>
-                <div className="rounded-lg bg-slate-800/70 p-3">
-                  <dt className="text-slate-400">Minutos hoy</dt>
-                  <dd className="text-2xl font-bold text-sky-300">{stats.minutesToday}</dd>
+                <div className="rounded-2xl bg-purple-50/70 border-2 border-purple-100 p-3">
+                  <dt className="text-plum-soft">Minutos hoy</dt>
+                  <dd className="text-2xl font-bold text-purple-700">{stats.minutesToday}</dd>
                 </div>
-                <div className="rounded-lg bg-slate-800/70 p-3">
-                  <dt className="text-slate-400">Minutos esta semana</dt>
-                  <dd className="text-2xl font-bold text-sky-300">{stats.minutesWeek}</dd>
+                <div className="rounded-2xl bg-purple-50/70 border-2 border-purple-100 p-3">
+                  <dt className="text-plum-soft">Minutos esta semana</dt>
+                  <dd className="text-2xl font-bold text-purple-700">{stats.minutesWeek}</dd>
                 </div>
-                <div className="rounded-lg bg-slate-800/70 p-3">
-                  <dt className="text-slate-400">Estrellas</dt>
-                  <dd className="text-2xl font-bold text-amber-300">⭐ {stats.stars}</dd>
+                <div className="rounded-2xl bg-amber-50 border-2 border-amber-100 p-3">
+                  <dt className="text-plum-soft">Estrellas</dt>
+                  <dd className="text-2xl font-bold text-amber-600">⭐ {stats.stars}</dd>
                 </div>
               </dl>
             </div>
@@ -344,32 +348,32 @@ export default function ParentDashboard() {
         })}
       </section>
 
-      <section className="rounded-2xl bg-slate-900 border border-slate-800 p-6 space-y-4">
-        <h2 className="text-xl font-bold text-rose-300">📡 Radar de Atascos</h2>
+      <section className="kawaii-card p-6 space-y-4">
+        <h2 className="kawaii-title text-xl text-rose-600">📡 Radar de Atascos</h2>
         {CHILD_IDS.map((childId) => {
           const bottlenecks = getStudentBottlenecks(childId).slice(0, 5);
           const profile = state.profiles.find((p) => p.id === childId);
           if (bottlenecks.length === 0) {
             return (
-              <p key={childId} className="text-sm text-slate-500">
+              <p key={childId} className="text-sm text-plum-soft">
                 {profile?.name ?? childId}: sin atascos detectados todavía.
               </p>
             );
           }
           return (
             <div key={childId} className="space-y-2">
-              <h3 className="font-semibold text-slate-200">{profile?.name ?? childId}</h3>
+              <h3 className="font-bold text-plum">{profile?.name ?? childId}</h3>
               <ul className="grid gap-2 md:grid-cols-2">
                 {bottlenecks.map((b) => (
                   <li
                     key={b.errorTag}
-                    className="rounded-lg bg-slate-800/70 border border-slate-700 px-3 py-2 flex items-center justify-between gap-3"
+                    className="rounded-xl bg-purple-50/70 border-2 border-purple-100 px-3 py-2 flex items-center justify-between gap-3"
                   >
-                    <span className="text-sm text-slate-200">
+                    <span className="text-sm text-plum">
                       {humanLabel(b.errorTag)}{' '}
-                      <code className="text-xs text-slate-500">{b.errorTag}</code>
+                      <code className="text-xs text-plum-soft">{b.errorTag}</code>
                     </span>
-                    <span className="rounded-full bg-rose-500/15 border border-rose-700/50 px-2.5 py-0.5 text-xs font-bold text-rose-300">
+                    <span className="kawaii-pill border border-rose-200 bg-rose-100 px-2.5 py-0.5 text-xs text-rose-600">
                       {b.count}
                     </span>
                   </li>
@@ -380,32 +384,32 @@ export default function ParentDashboard() {
         })}
       </section>
 
-      <section className="rounded-2xl bg-slate-900 border border-slate-800 p-6 space-y-4">
-        <h2 className="text-xl font-bold text-emerald-300">🎯 Creador de Misiones</h2>
+      <section className="kawaii-card p-6 space-y-4">
+        <h2 className="kawaii-title text-xl text-emerald-700">🎯 Creador de Misiones</h2>
         <form onSubmit={handleCreateMission} className="grid gap-4 md:grid-cols-2">
           <div className="space-y-1">
-            <label htmlFor="mission-child" className="text-sm font-medium text-slate-300">
+            <label htmlFor="mission-child" className="text-sm font-bold text-plum-soft">
               Hijo
             </label>
             <select
               id="mission-child"
               value={form.studentId}
               onChange={(e) => setForm({ ...form, studentId: e.target.value })}
-              className="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-slate-100"
+              className="kawaii-input"
             >
               <option value="hijo-2eso">Hijo 2º ESO</option>
               <option value="hijo-1bach">Hijo 1º Bach</option>
             </select>
           </div>
           <div className="space-y-1">
-            <label htmlFor="mission-topic" className="text-sm font-medium text-slate-300">
+            <label htmlFor="mission-topic" className="text-sm font-bold text-plum-soft">
               Tema
             </label>
             <select
               id="mission-topic"
               value={form.topicId}
               onChange={(e) => setForm({ ...form, topicId: e.target.value })}
-              className="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-slate-100"
+              className="kawaii-input"
             >
               {CURRICULUM_TOPICS.map((topic) => (
                 <option key={topic.id} value={topic.id}>
@@ -415,14 +419,14 @@ export default function ParentDashboard() {
             </select>
           </div>
           <div className="space-y-1">
-            <label htmlFor="mission-level" className="text-sm font-medium text-slate-300">
+            <label htmlFor="mission-level" className="text-sm font-bold text-plum-soft">
               Nivel
             </label>
             <select
               id="mission-level"
               value={form.level}
               onChange={(e) => setForm({ ...form, level: e.target.value })}
-              className="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-slate-100"
+              className="kawaii-input"
             >
               <option value="1">1 ⭐ Nivel Base</option>
               <option value="2">2 ⭐⭐ Nivel Medio</option>
@@ -431,7 +435,7 @@ export default function ParentDashboard() {
             </select>
           </div>
           <div className="space-y-1">
-            <label htmlFor="mission-target" className="text-sm font-medium text-slate-300">
+            <label htmlFor="mission-target" className="text-sm font-bold text-plum-soft">
               Ejercicios objetivo
             </label>
             <input
@@ -441,11 +445,11 @@ export default function ParentDashboard() {
               max={50}
               value={form.targetCount}
               onChange={(e) => setForm({ ...form, targetCount: e.target.value })}
-              className="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-slate-100"
+              className="kawaii-input"
             />
           </div>
           <div className="space-y-1">
-            <label htmlFor="mission-due" className="text-sm font-medium text-slate-300">
+            <label htmlFor="mission-due" className="text-sm font-bold text-plum-soft">
               Fecha límite
             </label>
             <input
@@ -453,11 +457,11 @@ export default function ParentDashboard() {
               type="date"
               value={form.dueDate}
               onChange={(e) => setForm({ ...form, dueDate: e.target.value })}
-              className="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-slate-100"
+              className="kawaii-input"
             />
           </div>
           <div className="space-y-1">
-            <label htmlFor="mission-note" className="text-sm font-medium text-slate-300">
+            <label htmlFor="mission-note" className="text-sm font-bold text-plum-soft">
               Nota
             </label>
             <input
@@ -466,24 +470,21 @@ export default function ParentDashboard() {
               placeholder="Ej. Repasa los senos para el examen"
               value={form.note}
               onChange={(e) => setForm({ ...form, note: e.target.value })}
-              className="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-slate-100 placeholder:text-slate-500"
+              className="kawaii-input"
             />
           </div>
           <div className="md:col-span-2 space-y-2">
-            <button
-              type="submit"
-              className="rounded-lg bg-emerald-600 hover:bg-emerald-500 px-5 py-2 font-bold text-white transition-colors"
-            >
+            <button type="submit" className="kawaii-btn px-5 py-2">
               Crear misión
             </button>
-            {formMsg ? <p className="text-sm text-emerald-300">{formMsg}</p> : null}
+            {formMsg ? <p className="text-sm font-semibold text-emerald-700">{formMsg}</p> : null}
           </div>
         </form>
       </section>
 
-      <section className="rounded-2xl bg-slate-900 border border-slate-800 p-6 space-y-4">
-        <h2 className="text-xl font-bold text-sky-300">📥 Importador de Ejercicios (MVP)</h2>
-        <p className="text-sm text-slate-400">
+      <section className="kawaii-card p-6 space-y-4">
+        <h2 className="kawaii-title text-xl text-purple-700">📥 Importador de Ejercicios (MVP)</h2>
+        <p className="text-sm text-plum-soft">
           Pega aquí un ejercicio en JSON con la estructura ExerciseInstance. La conexión con las
           sesiones de estudio llegará en la Fase 2.
         </p>
@@ -492,31 +493,27 @@ export default function ParentDashboard() {
           onChange={(e) => setImportText(e.target.value)}
           rows={6}
           placeholder='{"id": "…", "topicId": "…", "level": 1, "steps": [{ "stepNumber": 1, "expectedAnswers": ["…"] }], "title": "…"}'
-          className="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 font-mono text-xs text-slate-100 placeholder:text-slate-500"
+          className="kawaii-input font-mono text-xs"
         />
-        <button
-          type="button"
-          onClick={handleImport}
-          className="rounded-lg bg-sky-600 hover:bg-sky-500 px-5 py-2 font-bold text-white transition-colors"
-        >
+        <button type="button" onClick={handleImport} className="kawaii-btn px-5 py-2">
           Importar ejercicio
         </button>
-        {importError ? <p className="text-sm text-rose-400">{importError}</p> : null}
-        {importOk ? <p className="text-sm text-emerald-300">{importOk}</p> : null}
+        {importError ? <p className="text-sm font-semibold text-rose-600">{importError}</p> : null}
+        {importOk ? <p className="text-sm font-semibold text-emerald-700">{importOk}</p> : null}
         {imported.length > 0 ? (
           <ul className="space-y-2">
             {imported.map((ex) => (
               <li
                 key={ex.id}
-                className="rounded-lg bg-slate-800/70 border border-slate-700 px-3 py-2 flex items-center justify-between gap-3"
+                className="rounded-xl bg-purple-50/70 border-2 border-purple-100 px-3 py-2 flex items-center justify-between gap-3"
               >
-                <span className="text-sm text-slate-200">
-                  {ex.title} <code className="text-xs text-slate-500">{ex.topicId}</code>
+                <span className="text-sm text-plum">
+                  {ex.title} <code className="text-xs text-plum-soft">{ex.topicId}</code>
                 </span>
                 <button
                   type="button"
                   onClick={() => handleDeleteImported(ex.id)}
-                  className="rounded-md bg-slate-900 border border-slate-700 px-2.5 py-1 text-xs text-rose-300 hover:border-rose-600"
+                  className="rounded-full bg-white border-2 border-rose-100 px-3 py-1 text-xs font-semibold text-rose-500 transition-colors hover:border-rose-300"
                 >
                   Eliminar
                 </button>
@@ -530,7 +527,7 @@ export default function ParentDashboard() {
         <button
           type="button"
           onClick={handleReset}
-          className="rounded-lg bg-slate-900 border border-rose-800/60 px-4 py-2 text-sm font-semibold text-rose-300 hover:border-rose-600 transition-colors"
+          className="kawaii-btn-secondary border-rose-200 px-4 py-2 text-sm text-rose-600 hover:border-rose-300"
         >
           Restablecer datos de prueba
         </button>

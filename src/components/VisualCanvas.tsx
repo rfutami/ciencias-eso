@@ -45,7 +45,7 @@ export default function VisualCanvas({ visualSpec, stepIndex, totalSteps }: Visu
   const progress = totalSteps > 1 ? stepIndex / (totalSteps - 1) : 1;
   const Renderer = REGISTRY[visualSpec.type];
   return (
-    <div className="rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
+    <div className="overflow-hidden rounded-[2rem] border-2 border-purple-100 bg-white p-2 shadow-[0_14px_34px_-18px_rgba(167,139,250,0.55)]">
       {Renderer ? (
         <Renderer config={visualSpec.config} progress={progress} />
       ) : (

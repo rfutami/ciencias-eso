@@ -7,6 +7,7 @@ import { recordExerciseAttempt } from '@/lib/store/family-store';
 import MathText from './MathText';
 import MathInputBar from './MathInputBar';
 import VisualCanvas from './VisualCanvas';
+import KawaiiMascot from './KawaiiMascot';
 
 interface StepState {
   status: 'locked' | 'active' | 'done';
@@ -136,24 +137,37 @@ export default function StepSolver({
 
   if (finished) {
     return (
-      <div className="rounded-xl bg-slate-800 border border-slate-700 p-6 text-center space-y-3">
-        <h3 className="text-xl font-bold text-emerald-400">¡Ejercicio completado!</h3>
+      <div className="kawaii-card p-6 text-center space-y-3">
+        <div className="flex justify-center">
+          <KawaiiMascot variant="cat" size={104} celebrating />
+        </div>
+        <h3 className="kawaii-title text-2xl text-emerald-700">¡Ejercicio completado!</h3>
         {earnedStar ? (
-          <p className="text-slate-200">⭐ ¡Estrella conseguida! Completaste todos los pasos sin usar la explicación.</p>
+          <p className="font-semibold text-plum">
+            ⭐ ¡Estrella conseguida! Completaste todos los pasos sin usar la explicación.
+          </p>
         ) : (
-          <p className="text-slate-300">Completado sin estrella: usaste la explicación en algún paso. ¡Inténtalo de nuevo!</p>
+          <p className="text-plum-soft">
+            Completado sin estrella: usaste la explicación en algún paso. ¡Inténtalo de nuevo!
+          </p>
         )}
+        <p className="text-2xl">🎉 ✨ 🌸</p>
       </div>
     );
   }
 
   return (
     <div className="w-full max-w-2xl mx-auto space-y-4">
-      <div className="rounded-xl bg-slate-800/60 border border-slate-700 p-4 space-y-2">
-        <h2 className="text-lg font-semibold text-sky-300">{exercise.title}</h2>
-        <p className="text-slate-200">
-          <MathText text={exercise.statementLatex} />
-        </p>
+      <div className="kawaii-card relative p-4 space-y-2">
+        <div className="flex items-start gap-3">
+          {hideVisual ? null : <KawaiiMascot variant="cloud" size={56} className="hidden sm:block" />}
+          <div className="space-y-1">
+            <h2 className="kawaii-title text-lg text-purple-700">{exercise.title}</h2>
+            <p className="text-plum">
+              <MathText text={exercise.statementLatex} />
+            </p>
+          </div>
+        </div>
       </div>
       {hideVisual ? null : (
         <VisualCanvas visualSpec={exercise.visualSpec} stepIndex={currentStepIdx} totalSteps={exercise.steps.length} />
@@ -163,25 +177,36 @@ export default function StepSolver({
           const st = stepStates[idx];
           if (st.status === 'locked') {
             return (
-              <li key={step.stepNumber} className="rounded-xl bg-slate-800/40 border border-slate-700 px-4 py-3 text-slate-400">
+              <li key={step.stepNumber} className="rounded-2xl bg-white/60 border-2 border-purple-50 px-4 py-3 text-plum-soft/70">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-purple-50 text-xs font-bold text-purple-300 mr-2">
+                  {step.stepNumber}
+                </span>
                 🔒 Paso {step.stepNumber}
               </li>
             );
           }
           if (st.status === 'done') {
             return (
-              <li key={step.stepNumber} className="rounded-xl bg-slate-800/40 border border-emerald-800/60 px-4 py-3 text-emerald-400 font-semibold">
+              <li key={step.stepNumber} className="rounded-2xl bg-emerald-50 border-2 border-emerald-200 px-4 py-3 text-emerald-700 font-bold">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-200 text-xs font-bold text-emerald-800 mr-2">
+                  {step.stepNumber}
+                </span>
                 ✓ Paso {step.stepNumber}
               </li>
             );
           }
           return (
-            <li key={step.stepNumber} className="rounded-xl bg-slate-800 border border-sky-700/50 p-4 space-y-3">
-              <p className="text-sky-300 font-semibold">Paso {step.stepNumber}</p>
-              <p className="text-slate-200">
+            <li key={step.stepNumber} className="kawaii-card border-pink-100 p-4 space-y-3">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-pink-400 to-purple-400 text-sm font-black text-white shadow-sm">
+                  {step.stepNumber}
+                </span>
+                <p className="font-bold text-pink-600">Paso {step.stepNumber}</p>
+              </div>
+              <p className="text-plum">
                 <MathText text={step.instruction} />
               </p>
-              <p className="text-slate-300 font-mono">
+              <p className="rounded-xl bg-purple-50/70 px-3 py-2 font-mono text-purple-800">
                 <MathText text={step.expressionTemplateLatex} />
               </p>
               {step.inputType === 'choice' && Array.isArray(step.choices) ? (
@@ -191,10 +216,10 @@ export default function StepSolver({
                       key={choice}
                       type="button"
                       onClick={() => updateStep(idx, { userInput: choice, errorMsg: null })}
-                      className={`rounded-lg border px-3 py-2 text-sm ${
+                      className={`rounded-2xl border-2 px-3 py-2 text-sm font-semibold transition-all ${
                         st.userInput === choice
-                          ? 'bg-sky-600 border-sky-500 text-white'
-                          : 'bg-slate-900 border-slate-700 text-slate-200 hover:border-sky-600'
+                          ? 'border-pink-400 bg-gradient-to-r from-pink-400 to-purple-400 text-white'
+                          : 'border-purple-100 bg-white text-plum hover:border-pink-300 hover:bg-pink-50'
                       }`}
                     >
                       <MathText text={choice} />
@@ -214,21 +239,17 @@ export default function StepSolver({
                   placeholder={step.inputType === 'multi_value' ? 'Separa valores con ; o ,' : undefined}
                 />
               )}
-              {st.errorMsg ? <p className="text-rose-400 text-sm font-medium">{st.errorMsg}</p> : null}
+              {st.errorMsg ? (
+                <p className="rounded-xl bg-rose-50 border-2 border-rose-200 px-3 py-2 text-rose-600 text-sm font-semibold">
+                  {st.errorMsg}
+                </p>
+              ) : null}
               <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => handleValidate(idx)}
-                  className="rounded-lg bg-sky-600 hover:bg-sky-500 px-4 py-2 font-semibold text-white"
-                >
+                <button type="button" onClick={() => handleValidate(idx)} className="kawaii-btn px-4 py-2">
                   Validar paso
                 </button>
                 {!st.showHint ? (
-                  <button
-                    type="button"
-                    onClick={() => handleHint(idx)}
-                    className="rounded-lg bg-slate-900 border border-slate-700 hover:border-amber-500 px-3 py-2 text-slate-200"
-                  >
+                  <button type="button" onClick={() => handleHint(idx)} className="kawaii-btn-secondary px-3 py-2">
                     💡 Pista
                   </button>
                 ) : null}
@@ -236,23 +257,25 @@ export default function StepSolver({
                   <button
                     type="button"
                     onClick={() => handleExplanation(idx)}
-                    className="rounded-lg bg-slate-900 border border-slate-700 hover:border-emerald-500 px-3 py-2 text-slate-200"
+                    className="kawaii-btn-secondary px-3 py-2"
                   >
                     📖 Ver explicación de este paso
                   </button>
                 ) : null}
               </div>
               {st.showHint ? (
-                <p className="text-amber-300 bg-amber-500/10 border border-amber-700/40 rounded-lg px-3 py-2 text-sm">
+                <p className="kawaii-note-hint px-3 py-2 text-sm">
                   💡 <MathText text={step.hintLatex} />
                 </p>
               ) : null}
               {st.showExplanation ? (
-                <div className="bg-emerald-500/10 border border-emerald-700/40 rounded-lg px-3 py-2 space-y-1">
-                  <p className="text-emerald-300 text-sm">
+                <div className="kawaii-note-ok px-3 py-2 space-y-1">
+                  <p className="text-sm">
                     📖 <MathText text={step.explanationLatex} />
                   </p>
-                  <p className="text-slate-400 text-xs">Has usado la explicación: este paso no contará para la estrella.</p>
+                  <p className="text-xs text-emerald-600/80">
+                    Has usado la explicación: este paso no contará para la estrella.
+                  </p>
                 </div>
               ) : null}
             </li>

@@ -78,14 +78,14 @@ export default function MathInputBar({
             }
           }}
           placeholder={placeholder ?? 'Escribe tu respuesta…'}
-          className="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 font-mono text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 disabled:opacity-50"
+          className="kawaii-input font-mono disabled:opacity-50"
         />
         {hasUnitOptions ? (
           <select
             value={unitValue ?? unitOptions?.[0] ?? ''}
             disabled={disabled}
             onChange={(e) => onUnitChange?.(e.target.value)}
-            className="rounded-lg bg-slate-900 border border-slate-700 px-2 py-2 text-slate-100 focus:outline-none focus:border-sky-500"
+            className="kawaii-input w-auto"
             aria-label="Unidad"
           >
             {unitOptions?.map((u) => (
@@ -96,7 +96,7 @@ export default function MathInputBar({
           </select>
         ) : null}
         {hasFixedUnit ? (
-          <span className="self-center px-2 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-sm whitespace-nowrap">
+          <span className="kawaii-pill self-center whitespace-nowrap border-2 border-purple-100 bg-purple-50 px-3 py-2 text-sm text-purple-700">
             {unit}
           </span>
         ) : null}
@@ -108,7 +108,7 @@ export default function MathInputBar({
             onChange={(e) => onUnitChange?.(e.target.value)}
             placeholder="Unidad"
             aria-label="Unidad"
-            className="w-24 rounded-lg bg-slate-900 border border-slate-700 px-2 py-2 text-slate-100 focus:outline-none focus:border-sky-500"
+            className="kawaii-input w-24"
           />
         ) : null}
       </div>
@@ -119,7 +119,7 @@ export default function MathInputBar({
             type="button"
             disabled={disabled}
             onClick={() => insertAtCursor(b.insert)}
-            className="rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2.5 py-1 text-xs font-mono text-slate-300 disabled:opacity-50"
+            className="rounded-xl border-2 border-purple-100 bg-purple-50 px-2.5 py-1 text-xs font-mono font-bold text-purple-600 transition-colors hover:border-pink-200 hover:bg-pink-50 hover:text-pink-600 disabled:opacity-50"
           >
             {b.label}
           </button>

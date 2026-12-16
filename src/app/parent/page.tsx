@@ -8,7 +8,7 @@ export default function ParentPage() {
     <main className="mx-auto max-w-5xl px-4 py-8 space-y-8">
       <ParentDashboard />
       <p className="text-center">
-        <Link href="/" className="text-slate-400 hover:text-sky-300 underline underline-offset-4">
+        <Link href="/" className="kawaii-btn-secondary text-sm">
           ← Volver al inicio
         </Link>
       </p>

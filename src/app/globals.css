@@ -1,6 +1,183 @@
 @import "tailwindcss";
 
+@theme {
+  --color-cream: #fff7fb;
+  --color-plum: #4a3b5c;
+  --color-plum-soft: #7a648c;
+  --color-lavender: #a78bfa;
+  --color-candy: #f472b6;
+  --color-mint: #6ee7b7;
+  --color-skykawaii: #7dd3fc;
+  --color-sun: #fde68a;
+  --font-sans: ui-rounded, "Nunito", "Baloo 2", "Quicksand", "Comic Sans MS", system-ui, sans-serif;
+}
+
+html {
+  background-color: #fff7fb;
+}
+
 body {
-  background-color: #0f172a;
-  color: #e2e8f0;
+  font-family: var(--font-sans);
+  color: #4a3b5c;
+  background-color: #fff7fb;
+  background-image:
+    radial-gradient(circle at 8% 8%, rgba(244, 114, 182, 0.16) 0, transparent 32%),
+    radial-gradient(circle at 92% 12%, rgba(167, 139, 250, 0.18) 0, transparent 34%),
+    radial-gradient(circle at 15% 90%, rgba(110, 231, 183, 0.18) 0, transparent 32%),
+    radial-gradient(circle at 88% 88%, rgba(125, 211, 252, 0.18) 0, transparent 30%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(244, 114, 182, 0.25);
+  color: #3b2a4a;
+}
+
+.kawaii-card {
+  border-radius: 2rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid #fce7f3;
+  box-shadow:
+    0 14px 34px -18px rgba(167, 139, 250, 0.55),
+    inset 0 2px 0 rgba(255, 255, 255, 0.9);
+}
+
+.kawaii-card-soft {
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.78);
+  border: 2px solid #f5f3ff;
+  box-shadow: 0 10px 26px -20px rgba(167, 139, 250, 0.6);
+}
+
+.kawaii-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #f472b6, #a78bfa);
+  color: #fff;
+  font-weight: 800;
+  padding: 0.65rem 1.25rem;
+  box-shadow: 0 5px 0 -2px rgba(167, 139, 250, 0.35);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    filter 0.12s ease;
+}
+
+.kawaii-btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.kawaii-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 -2px rgba(167, 139, 250, 0.35);
+}
+
+.kawaii-btn:disabled {
+  opacity: 0.5;
+  filter: grayscale(0.25);
+  transform: none;
+}
+
+.kawaii-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  background: #fff;
+  color: #6d28d9;
+  font-weight: 700;
+  padding: 0.6rem 1.15rem;
+  border: 2px solid #ede9fe;
+  box-shadow: 0 4px 0 -2px rgba(167, 139, 250, 0.25);
+  transition:
+    transform 0.12s ease,
+    border-color 0.12s ease,
+    background-color 0.12s ease;
+}
+
+.kawaii-btn-secondary:hover {
+  background: #faf5ff;
+  border-color: #d8b4fe;
+  transform: translateY(-1px);
+}
+
+.kawaii-btn-secondary:disabled {
+  opacity: 0.5;
+  transform: none;
+}
+
+.kawaii-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 9999px;
+  padding: 0.35rem 0.9rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.kawaii-input {
+  width: 100%;
+  border-radius: 1rem;
+  border: 2px solid #ede9fe;
+  background: #fff;
+  padding: 0.6rem 0.9rem;
+  color: #4a3b5c;
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.kawaii-input:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.16);
+}
+
+.kawaii-input::placeholder {
+  color: #b9a8c9;
+}
+
+.kawaii-note-hint {
+  border-radius: 1rem;
+  background: #fffbeb;
+  border: 2px dashed #fcd34d;
+  color: #92400e;
+}
+
+.kawaii-note-ok {
+  border-radius: 1rem;
+  background: #ecfdf5;
+  border: 2px solid #a7f3d0;
+  color: #065f46;
+}
+
+.kawaii-title {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.kawaii-float {
+  animation: kawaii-float 3.2s ease-in-out infinite;
+}
+
+@keyframes kawaii-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kawaii-float {
+    animation: none;
+  }
 }

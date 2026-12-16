@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import StudentDashboard from '@/components/StudentDashboard';
+import KawaiiMascot from '@/components/KawaiiMascot';
 
 const STUDENT_KEY = 'insti-active-student';
 const STUDENT_EVENT = 'insti-student-changed';
@@ -42,12 +43,8 @@ export default function HomePage() {
       <main className="mx-auto max-w-5xl px-4 py-8 space-y-8">
         <StudentDashboard studentId={studentId} />
         <div className="text-center">
-          <button
-            type="button"
-            onClick={changeProfile}
-            className="rounded-lg bg-slate-900 border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-300 hover:border-sky-600 transition-colors"
-          >
-            Cambiar de perfil
+          <button type="button" onClick={changeProfile} className="kawaii-btn-secondary text-sm">
+            🔄 Cambiar de perfil
           </button>
         </div>
       </main>
@@ -56,31 +53,52 @@ export default function HomePage() {
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-12 space-y-10">
-      <header className="text-center space-y-3">
-        <h1 className="text-4xl font-bold text-sky-300">Matemáticas y FyQ Insti</h1>
-        <p className="text-slate-400">Elige un perfil para empezar a practicar</p>
+      <header className="kawaii-card relative overflow-hidden px-6 py-10 text-center space-y-4">
+        <div className="pointer-events-none absolute -left-6 -top-6 h-28 w-28 rounded-full bg-pink-100/80" />
+        <div className="pointer-events-none absolute -right-8 -bottom-8 h-36 w-36 rounded-full bg-purple-100/80" />
+        <div className="relative flex justify-center">
+          <KawaiiMascot variant="cat" size={120} celebrating className="drop-shadow-sm" />
+        </div>
+        <div className="relative space-y-2">
+          <h1 className="kawaii-title text-4xl text-plum sm:text-5xl">
+            Matemáticas y FyQ Insti
+          </h1>
+          <p className="text-lg font-semibold text-plum-soft">
+            ✨ Elige tu perfil y ¡a aprender jugando! ✨
+          </p>
+        </div>
       </header>
-      <div className="grid gap-4 sm:grid-cols-2 max-w-2xl mx-auto">
+
+      <div className="mx-auto grid max-w-3xl gap-5 sm:grid-cols-2">
         <button
           type="button"
           onClick={() => pickStudent('hijo-2eso')}
-          className="rounded-2xl bg-slate-900 border border-slate-700 p-8 text-xl font-bold text-slate-100 hover:border-emerald-500 hover:bg-slate-800 transition-colors"
+          className="group kawaii-card flex flex-col items-center gap-3 p-8 text-center transition-transform hover:-translate-y-1 hover:border-pink-200"
         >
-          👦 Hijo 2º ESO
+          <span className="flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-pink-200 via-rose-100 to-amber-100 text-5xl shadow-inner">
+            👦
+          </span>
+          <span className="kawaii-title text-2xl text-plum">Hijo 2º ESO</span>
+          <span className="kawaii-pill bg-pink-100 text-pink-700">🌸 Nivel principiante</span>
         </button>
         <button
           type="button"
           onClick={() => pickStudent('hijo-1bach')}
-          className="rounded-2xl bg-slate-900 border border-slate-700 p-8 text-xl font-bold text-slate-100 hover:border-sky-500 hover:bg-slate-800 transition-colors"
+          className="group kawaii-card flex flex-col items-center gap-3 p-8 text-center transition-transform hover:-translate-y-1 hover:border-purple-200"
         >
-          🧑 Hijo 1º Bach
+          <span className="flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-purple-200 via-sky-100 to-mint text-5xl shadow-inner">
+            🧑‍🎓
+          </span>
+          <span className="kawaii-title text-2xl text-plum">Hijo 1º Bach</span>
+          <span className="kawaii-pill bg-purple-100 text-purple-700">🌟 Nivel avanzado</span>
         </button>
       </div>
-      <p className="text-center">
-        <Link href="/parent" className="text-slate-400 hover:text-sky-300 underline underline-offset-4">
+
+      <div className="flex justify-center">
+        <Link href="/parent" className="kawaii-btn-secondary text-sm">
           👨 Panel del Padre →
         </Link>
-      </p>
+      </div>
     </main>
   );
 }

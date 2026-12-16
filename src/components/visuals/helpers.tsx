@@ -4,18 +4,18 @@ import { useId } from 'react';
 import type { ReactNode } from 'react';
 
 export const COLORS = {
-  bg: '#0f172a',
-  card: '#1e293b',
-  border: '#334155',
-  grid: '#1e293b',
-  axis: '#475569',
-  text: '#cbd5e1',
-  muted: '#94a3b8',
-  accent: '#38bdf8',
-  secondary: '#a78bfa',
-  highlight: '#fbbf24',
-  positive: '#34d399',
-  negative: '#f87171',
+  bg: '#fffdf8',
+  card: '#ffffff',
+  border: '#f3e8ff',
+  grid: '#f5edff',
+  axis: '#c4b5d4',
+  text: '#4a3b5c',
+  muted: '#8b7a9b',
+  accent: '#db2777',
+  secondary: '#8b5cf6',
+  highlight: '#d97706',
+  positive: '#059669',
+  negative: '#e11d48',
 } as const;
 
 export interface VisualProps {

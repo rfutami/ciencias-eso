@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useParams, useSearchParams } from 'next/navigation';
 import StepSolver from '@/components/StepSolver';
 import VisualCanvas from '@/components/VisualCanvas';
+import KawaiiMascot from '@/components/KawaiiMascot';
 import { getTopicMeta } from '@/lib/curriculum';
 import { getExerciseForTopic } from '@/lib/generators';
 import { pickExamProblem, prefersBankProblem } from '@/lib/bank/exam-problems';
@@ -72,42 +73,56 @@ function StudyContent() {
 
   if (!topic) {
     return (
-      <main className="mx-auto max-w-4xl px-4 py-16 text-center space-y-4">
-        <h1 className="text-2xl font-bold text-rose-400">Tema no encontrado</h1>
-        <p className="text-slate-400">
-          No existe ningún tema con el identificador «{topicId}» para generar ejercicios.
-        </p>
-        <Link href="/" className="text-sky-300 underline underline-offset-4">
-          ← Volver al catálogo
-        </Link>
+      <main className="mx-auto max-w-4xl px-4 py-16">
+        <div className="kawaii-card mx-auto max-w-xl p-8 text-center space-y-4">
+          <div className="flex justify-center">
+            <KawaiiMascot variant="cloud" size={96} />
+          </div>
+          <h1 className="kawaii-title text-2xl text-rose-600">Tema no encontrado</h1>
+          <p className="text-plum-soft">
+            No existe ningún tema con el identificador «{topicId}» para generar ejercicios.
+          </p>
+          <Link href="/" className="kawaii-btn-secondary text-sm">
+            ← Volver al catálogo
+          </Link>
+        </div>
       </main>
     );
   }
 
   if (!mounted || !exercise) {
     return (
-      <main className="mx-auto max-w-4xl px-4 py-16 text-center text-slate-400">
-        Cargando ejercicio…
+      <main className="mx-auto max-w-4xl px-4 py-16">
+        <div className="flex flex-col items-center gap-3 text-plum-soft">
+          <KawaiiMascot variant="cloud" size={96} celebrating />
+          <p className="font-semibold">Cargando ejercicio…</p>
+        </div>
       </main>
     );
   }
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 space-y-6">
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <div className="space-y-1">
-          <Link href="/" className="text-sm text-slate-400 hover:text-sky-300">
-            ← Volver al catálogo
-          </Link>
-          <h1 className="text-2xl font-bold text-sky-300">{topic.name}</h1>
-          <p className="text-sm text-slate-400">
-            Nivel {level} · {'⭐'.repeat(level)}
-          </p>
-          {exercise.source === 'bank' ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-600/40 px-3 py-1 text-xs font-semibold text-amber-300">
-              📚 Problema de examen
-            </span>
-          ) : null}
+      <header className="kawaii-card relative overflow-hidden p-5">
+        <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-purple-100/70" />
+        <div className="relative flex flex-wrap items-center justify-between gap-4">
+          <div className="space-y-2">
+            <Link href="/" className="kawaii-btn-secondary px-3 py-1 text-xs">
+              ← Volver al catálogo
+            </Link>
+            <h1 className="kawaii-title text-2xl text-plum sm:text-3xl">{topic.name}</h1>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="kawaii-pill bg-purple-100 text-purple-700">
+                Nivel {level} · {'⭐'.repeat(level)}
+              </span>
+              {exercise.source === 'bank' ? (
+                <span className="kawaii-pill bg-amber-100 text-amber-700">
+                  📚 Problema de examen
+                </span>
+              ) : null}
+            </div>
+          </div>
+          <KawaiiMascot variant="star" size={78} celebrating />
         </div>
       </header>
 
@@ -130,20 +145,16 @@ function StudyContent() {
       </div>
 
       {finished ? (
-        <div className="flex flex-wrap justify-center gap-3">
-          <button
-            type="button"
-            onClick={regenerate}
-            className="rounded-lg bg-sky-600 hover:bg-sky-500 px-5 py-2.5 font-bold text-white transition-colors"
-          >
-            Otro ejercicio 🔄
-          </button>
-          <Link
-            href="/"
-            className="rounded-lg bg-slate-900 border border-slate-700 px-5 py-2.5 font-semibold text-slate-200 hover:border-emerald-500 transition-colors"
-          >
-            🏠 Ir al inicio
-          </Link>
+        <div className="kawaii-card flex flex-col items-center gap-3 p-6 text-center">
+          <KawaiiMascot variant="cat" size={88} celebrating />
+          <div className="flex flex-wrap justify-center gap-3">
+            <button type="button" onClick={regenerate} className="kawaii-btn">
+              Otro ejercicio 🔄
+            </button>
+            <Link href="/" className="kawaii-btn-secondary">
+              🏠 Ir al inicio
+            </Link>
+          </div>
         </div>
       ) : null}
     </main>
@@ -152,7 +163,14 @@ function StudyContent() {
 
 export default function StudyPage() {
   return (
-    <Suspense fallback={<div className="px-4 py-16 text-center text-slate-400">Cargando ejercicio…</div>}>
+    <Suspense
+      fallback={
+        <div className="flex flex-col items-center gap-3 px-4 py-16 text-plum-soft">
+          <KawaiiMascot variant="cloud" size={88} celebrating />
+          <p className="font-semibold">Cargando ejercicio…</p>
+        </div>
+      }
+    >
       <StudyContent />
     </Suspense>
   );
