@@ -2,13 +2,7 @@ import { NextResponse } from 'next/server';
 import { createAdminSupabaseClient, createServerSupabaseClient } from '@/lib/supabase/server';
 import { isSupabaseAdminConfigured, isSupabaseConfigured } from '@/lib/supabase/config';
 import { parseStudentInput } from '@/lib/validation/student';
-
-function authErrorMessage(message: string): string {
-  if (/already|registered|exists/i.test(message)) {
-    return 'Ya existe una cuenta con ese email.';
-  }
-  return 'No se pudo crear el alumno. Revisa los datos e inténtalo de nuevo.';
-}
+import { adminAuthErrorMessage } from '@/lib/auth/admin-errors';
 
 export async function POST(request: Request) {
   if (!isSupabaseConfigured()) {
@@ -65,7 +59,7 @@ export async function POST(request: Request) {
   });
   if (createError || !created.user) {
     return NextResponse.json(
-      { error: authErrorMessage(createError?.message ?? '') },
+      { error: adminAuthErrorMessage(createError?.message ?? '') },
       { status: 400 }
     );
   }

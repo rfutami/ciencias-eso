@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseStudentInput } from '@/lib/validation/student';
+import { parseStudentInput, parseStudentUpdateInput } from '@/lib/validation/student';
 
 const valid = {
   name: '  Lucía  ',
@@ -47,5 +47,33 @@ describe('parseStudentInput', () => {
   it('rechaza fecha de nacimiento inválida o futura', () => {
     expect(parseStudentInput({ ...valid, birthDate: 'mañana' }).errors.birthDate).toBeTruthy();
     expect(parseStudentInput({ ...valid, birthDate: '2999-01-01' }).errors.birthDate).toBeTruthy();
+  });
+});
+
+describe('parseStudentUpdateInput', () => {
+  it('permite editar sin cambiar la contraseña', () => {
+    const result = parseStudentUpdateInput({ ...valid, password: '' });
+    expect(result.errors).toEqual({});
+    expect(result.data).toEqual({
+      name: 'Lucía',
+      email: 'lucia@example.com',
+      password: undefined,
+      courseId: '2ESO',
+      birthDate: '2012-05-20',
+      avatarId: 'bunny',
+    });
+  });
+
+  it('valida la contraseña nueva si se indica', () => {
+    const result = parseStudentUpdateInput({ ...valid, password: '123' });
+    expect(result.data).toBeNull();
+    expect(result.errors.password).toBeTruthy();
+  });
+
+  it('exige los mismos campos base que el alta', () => {
+    const result = parseStudentUpdateInput({ ...valid, name: 'x', email: 'mal' });
+    expect(result.data).toBeNull();
+    expect(result.errors.name).toBeTruthy();
+    expect(result.errors.email).toBeTruthy();
   });
 });

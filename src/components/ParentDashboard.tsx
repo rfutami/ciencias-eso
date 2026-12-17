@@ -14,7 +14,7 @@ import { createMissionInSupabase, fetchFamilyStateForParent } from '@/lib/data/s
 import { isSupabaseConfigured } from '@/lib/supabase/config';
 import type { CourseId, DifficultyLevel, ExerciseInstance } from '@/types/exercise';
 import KawaiiMascot from '@/components/KawaiiMascot';
-import AddStudentForm from '@/components/AddStudentForm';
+import StudentForm from '@/components/StudentForm';
 import StudentAvatar from '@/components/StudentAvatar';
 
 const IMPORTER_KEY = 'insti-custom-exercises-v1';
@@ -265,6 +265,7 @@ export default function ParentDashboard({ parentId }: ParentDashboardProps = {})
     note: '',
   }));
   const [formMsg, setFormMsg] = useState<string | null>(null);
+  const [editingStudentId, setEditingStudentId] = useState<string | null>(null);
   const [importText, setImportText] = useState('');
   const [importError, setImportError] = useState<string | null>(null);
   const [importOk, setImportOk] = useState<string | null>(null);
@@ -395,8 +396,9 @@ export default function ParentDashboard({ parentId }: ParentDashboardProps = {})
           </p>
         </div>
         {supabaseMode ? (
-          <AddStudentForm
-            onCreated={() => {
+          <StudentForm
+            mode="create"
+            onSuccess={() => {
               void reloadSupabase().catch(() => {});
             }}
           />
@@ -419,7 +421,7 @@ export default function ParentDashboard({ parentId }: ParentDashboardProps = {})
           const stats = childStats(state, childId);
           return (
             <div key={childId} className="kawaii-card p-6 space-y-3">
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <StudentAvatar avatarId={profile.avatarId} size="md" />
                 <div>
                   <h2 className="kawaii-title text-xl text-plum">{profile.name}</h2>
@@ -434,6 +436,17 @@ export default function ParentDashboard({ parentId }: ParentDashboardProps = {})
                     ) : null}
                   </div>
                 </div>
+                {supabaseMode ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setEditingStudentId(editingStudentId === childId ? null : childId)
+                    }
+                    className="kawaii-btn-secondary ml-auto px-3 py-1 text-xs"
+                  >
+                    {editingStudentId === childId ? 'Cerrar' : '✏️ Editar ficha'}
+                  </button>
+                ) : null}
               </div>
               <dl className="grid grid-cols-2 gap-3 text-sm">
                 <div className="rounded-2xl bg-purple-50/70 border-2 border-purple-100 p-3">
@@ -461,6 +474,20 @@ export default function ParentDashboard({ parentId }: ParentDashboardProps = {})
                   <dd className="text-2xl font-bold text-amber-600">⭐ {stats.stars}</dd>
                 </div>
               </dl>
+              {supabaseMode && editingStudentId === childId ? (
+                <div className="rounded-2xl border-2 border-purple-100 bg-purple-50/50 p-4">
+                  <StudentForm
+                    key={childId}
+                    mode="edit"
+                    student={profile}
+                    onCancel={() => setEditingStudentId(null)}
+                    onSuccess={() => {
+                      setEditingStudentId(null);
+                      void reloadSupabase().catch(() => {});
+                    }}
+                  />
+                </div>
+              ) : null}
             </div>
           );
         })}

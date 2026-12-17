@@ -11,8 +11,17 @@ export interface StudentInput {
   avatarId: string;
 }
 
-export interface StudentParseResult {
-  data: StudentInput | null;
+export interface StudentUpdateInput {
+  name: string;
+  email: string;
+  password?: string;
+  courseId: '2ESO' | '1BACH';
+  birthDate: string;
+  avatarId: string;
+}
+
+export interface StudentParseResult<T = StudentInput> {
+  data: T | null;
   errors: Partial<Record<StudentField, string>>;
 }
 
@@ -35,7 +44,18 @@ function isValidPastDate(value: string): boolean {
   return value <= todayStr;
 }
 
-export function parseStudentInput(input: Record<string, unknown>): StudentParseResult {
+interface BaseFields {
+  name: string;
+  email: string;
+  courseId: '2ESO' | '1BACH';
+  birthDate: string;
+  avatarId: string;
+}
+
+function parseBase(input: Record<string, unknown>): {
+  base: BaseFields | null;
+  errors: Partial<Record<StudentField, string>>;
+} {
   const errors: Partial<Record<StudentField, string>> = {};
 
   const name = typeof input.name === 'string' ? input.name.trim() : '';
@@ -43,9 +63,6 @@ export function parseStudentInput(input: Record<string, unknown>): StudentParseR
 
   const email = typeof input.email === 'string' ? input.email.trim().toLowerCase() : '';
   if (!EMAIL_RE.test(email)) errors.email = 'Introduce un email válido.';
-
-  const password = typeof input.password === 'string' ? input.password : '';
-  if (password.length < 6) errors.password = 'La contraseña inicial debe tener al menos 6 caracteres.';
 
   const courseId = input.courseId;
   if (courseId !== '2ESO' && courseId !== '1BACH') {
@@ -63,18 +80,44 @@ export function parseStudentInput(input: Record<string, unknown>): StudentParseR
   }
 
   if (Object.keys(errors).length > 0) {
-    return { data: null, errors };
+    return { base: null, errors };
   }
 
   return {
-    data: {
+    base: {
       name,
       email,
-      password,
       courseId: courseId as '2ESO' | '1BACH',
       birthDate,
       avatarId,
     },
     errors,
   };
+}
+
+export function parseStudentInput(input: Record<string, unknown>): StudentParseResult {
+  const { base, errors } = parseBase(input);
+  const password = typeof input.password === 'string' ? input.password : '';
+  if (password.length < 6) {
+    errors.password = 'La contraseña inicial debe tener al menos 6 caracteres.';
+  }
+  if (!base || Object.keys(errors).length > 0) {
+    return { data: null, errors };
+  }
+  return { data: { ...base, password }, errors };
+}
+
+export function parseStudentUpdateInput(
+  input: Record<string, unknown>
+): StudentParseResult<StudentUpdateInput> {
+  const { base, errors } = parseBase(input);
+  const rawPassword = typeof input.password === 'string' ? input.password : '';
+  const password = rawPassword.length > 0 ? rawPassword : undefined;
+  if (password !== undefined && password.length < 6) {
+    errors.password = 'La nueva contraseña debe tener al menos 6 caracteres.';
+  }
+  if (!base || Object.keys(errors).length > 0) {
+    return { data: null, errors };
+  }
+  return { data: { ...base, password }, errors };
 }

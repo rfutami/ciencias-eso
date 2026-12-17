@@ -3,26 +3,44 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { AVATAR_OPTIONS } from '@/lib/avatars';
+import type { CourseId } from '@/types/exercise';
 import StudentAvatar from './StudentAvatar';
 
-export interface AddStudentFormProps {
-  onCreated?: () => void;
+export interface StudentFormStudent {
+  id: string;
+  name: string;
+  email?: string | null;
+  defaultCourse: CourseId;
+  birthDate?: string | null;
+  avatarId?: string | null;
 }
 
-const INITIAL_FORM = {
-  name: '',
-  email: '',
-  password: '',
-  courseId: '2ESO',
-  birthDate: '',
-  avatarId: AVATAR_OPTIONS[0].id,
-};
+export interface StudentFormProps {
+  mode: 'create' | 'edit';
+  student?: StudentFormStudent;
+  onCancel?: () => void;
+  onSuccess?: () => void;
+}
 
-export default function AddStudentForm({ onCreated }: AddStudentFormProps) {
-  const [form, setForm] = useState(INITIAL_FORM);
+function initialForm(student?: StudentFormStudent) {
+  return {
+    name: student?.name ?? '',
+    email: student?.email ?? '',
+    password: '',
+    courseId: student?.defaultCourse ?? '2ESO',
+    birthDate: student?.birthDate ?? '',
+    avatarId: student?.avatarId ?? AVATAR_OPTIONS[0].id,
+  };
+}
+
+const EMPTY_FORM = initialForm();
+
+export default function StudentForm({ mode, student, onCancel, onSuccess }: StudentFormProps) {
+  const [form, setForm] = useState(() => initialForm(student));
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [ok, setOk] = useState<string | null>(null);
+  const isEdit = mode === 'edit' && Boolean(student);
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
@@ -30,8 +48,9 @@ export default function AddStudentForm({ onCreated }: AddStudentFormProps) {
     setError(null);
     setOk(null);
     try {
-      const res = await fetch('/api/students', {
-        method: 'POST',
+      const url = isEdit && student ? `/api/students/${student.id}` : '/api/students';
+      const res = await fetch(url, {
+        method: isEdit ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
       });
@@ -41,12 +60,16 @@ export default function AddStudentForm({ onCreated }: AddStudentFormProps) {
       };
       if (!res.ok) {
         const details = data.errors ? Object.values(data.errors).join(' ') : '';
-        setError([data.error ?? 'No se pudo crear el alumno.', details].filter(Boolean).join(' '));
+        setError([data.error ?? 'No se pudo guardar el alumno.', details].filter(Boolean).join(' '));
         return;
       }
-      setOk(`Alumno/a ${form.name} creado/a. Ya puede entrar con ${form.email}.`);
-      setForm((prev) => ({ ...INITIAL_FORM, avatarId: prev.avatarId }));
-      onCreated?.();
+      if (isEdit) {
+        setOk('Ficha actualizada.');
+      } else {
+        setOk(`Alumno/a ${form.name} creado/a. Ya puede entrar con ${form.email}.`);
+        setForm((prev) => ({ ...EMPTY_FORM, avatarId: prev.avatarId }));
+      }
+      onSuccess?.();
     } catch {
       setError('Error de conexión. Inténtalo de nuevo.');
     } finally {
@@ -87,17 +110,17 @@ export default function AddStudentForm({ onCreated }: AddStudentFormProps) {
         </div>
         <div className="space-y-1">
           <label htmlFor="student-password" className="text-sm font-bold text-plum-soft">
-            Contraseña inicial
+            {isEdit ? 'Nueva contraseña (opcional)' : 'Contraseña inicial'}
           </label>
           <input
             id="student-password"
             type="password"
-            required
+            required={!isEdit}
             minLength={6}
             value={form.password}
             onChange={(e) => setForm({ ...form, password: e.target.value })}
             className="kawaii-input"
-            placeholder="Mínimo 6 caracteres"
+            placeholder={isEdit ? 'Déjala vacía para no cambiarla' : 'Mínimo 6 caracteres'}
           />
         </div>
         <div className="space-y-1">
@@ -107,7 +130,7 @@ export default function AddStudentForm({ onCreated }: AddStudentFormProps) {
           <select
             id="student-course"
             value={form.courseId}
-            onChange={(e) => setForm({ ...form, courseId: e.target.value })}
+            onChange={(e) => setForm({ ...form, courseId: e.target.value as CourseId })}
             className="kawaii-input"
           >
             <option value="2ESO">2º ESO</option>
@@ -161,9 +184,22 @@ export default function AddStudentForm({ onCreated }: AddStudentFormProps) {
         </p>
       ) : null}
 
-      <button type="submit" disabled={pending} className="kawaii-btn px-5 py-2">
-        {pending ? 'Creando alumno…' : '➕ Añadir alumno'}
-      </button>
+      <div className="flex flex-wrap gap-2">
+        <button type="submit" disabled={pending} className="kawaii-btn px-5 py-2">
+          {pending
+            ? isEdit
+              ? 'Guardando…'
+              : 'Creando alumno…'
+            : isEdit
+              ? '💾 Guardar cambios'
+              : '➕ Añadir alumno'}
+        </button>
+        {onCancel ? (
+          <button type="button" onClick={onCancel} className="kawaii-btn-secondary px-4 py-2">
+            Cancelar
+          </button>
+        ) : null}
+      </div>
     </form>
   );
 }
