@@ -190,10 +190,10 @@ export function recordExerciseAttempt(
   return state;
 }
 
-export function getStudentBottlenecks(
+export function computeStudentBottlenecks(
+  state: FamilyState,
   studentId: string
 ): Array<{ errorTag: string; count: number }> {
-  const state = loadState();
   const counts = new Map<string, number>();
 
   for (const log of state.attemptLogs) {
@@ -208,4 +208,10 @@ export function getStudentBottlenecks(
   return Array.from(counts.entries())
     .map(([errorTag, count]) => ({ errorTag, count }))
     .sort((a, b) => b.count - a.count);
+}
+
+export function getStudentBottlenecks(
+  studentId: string
+): Array<{ errorTag: string; count: number }> {
+  return computeStudentBottlenecks(loadState(), studentId);
 }

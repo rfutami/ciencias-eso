@@ -6,6 +6,8 @@ import { useParams, useSearchParams } from 'next/navigation';
 import StepSolver from '@/components/StepSolver';
 import VisualCanvas from '@/components/VisualCanvas';
 import KawaiiMascot from '@/components/KawaiiMascot';
+import { getSupabaseBrowserClient } from '@/lib/supabase/client';
+import { isSupabaseConfigured } from '@/lib/supabase/config';
 import { getTopicMeta } from '@/lib/curriculum';
 import { getExerciseForTopic } from '@/lib/generators';
 import { pickExamProblem, prefersBankProblem } from '@/lib/bank/exam-problems';
@@ -46,7 +48,21 @@ function StudyContent() {
   const rawTopicId = params?.topicId;
   const topicId = Array.isArray(rawTopicId) ? (rawTopicId[0] ?? '') : (rawTopicId ?? '');
   const level = parseLevel(searchParams.get('level'));
-  const student = searchParams.get('student') ?? readDefaultStudent();
+  const [student, setStudent] = useState(() => searchParams.get('student') ?? readDefaultStudent());
+
+  useEffect(() => {
+    if (!isSupabaseConfigured()) return;
+    let active = true;
+    getSupabaseBrowserClient()
+      .auth.getUser()
+      .then(({ data: { user } }) => {
+        if (active && user) setStudent(user.id);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const [mounted, setMounted] = useState(false);
   const [exercise, setExercise] = useState<ExerciseInstance | null>(null);

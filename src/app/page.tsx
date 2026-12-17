@@ -4,6 +4,8 @@ import { useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import StudentDashboard from '@/components/StudentDashboard';
 import KawaiiMascot from '@/components/KawaiiMascot';
+import SupabaseHome from '@/components/SupabaseHome';
+import { isSupabaseConfigured } from '@/lib/supabase/config';
 
 const STUDENT_KEY = 'insti-active-student';
 const STUDENT_EVENT = 'insti-student-changed';
@@ -26,6 +28,13 @@ function getServerSnapshot(): string | null {
 }
 
 export default function HomePage() {
+  if (isSupabaseConfigured()) {
+    return <SupabaseHome />;
+  }
+  return <DemoHomePage />;
+}
+
+function DemoHomePage() {
   const studentId = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   function pickStudent(id: string) {

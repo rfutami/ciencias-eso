@@ -1,21 +1,41 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { CURRICULUM_TOPICS } from '@/lib/curriculum';
 import {
+  computeStudentBottlenecks,
   createParentMission,
   getState,
-  getStudentBottlenecks,
   resetState,
   type FamilyState,
 } from '@/lib/store/family-store';
-import type { DifficultyLevel, ExerciseInstance } from '@/types/exercise';
+import { createMissionInSupabase, fetchFamilyStateForParent } from '@/lib/data/supabase-store';
+import { isSupabaseConfigured } from '@/lib/supabase/config';
+import type { CourseId, DifficultyLevel, ExerciseInstance } from '@/types/exercise';
 import KawaiiMascot from '@/components/KawaiiMascot';
-
-const CHILD_IDS = ['hijo-2eso', 'hijo-1bach'] as const;
+import AddStudentForm from '@/components/AddStudentForm';
+import StudentAvatar from '@/components/StudentAvatar';
 
 const IMPORTER_KEY = 'insti-custom-exercises-v1';
+
+const COURSE_LABELS: Record<CourseId, string> = {
+  '2ESO': '2º ESO',
+  '1BACH': '1º Bachillerato',
+};
+
+function formatAge(birthDate?: string): string | null {
+  if (!birthDate) return null;
+  const birth = new Date(`${birthDate}T00:00:00`);
+  if (Number.isNaN(birth.getTime())) return null;
+  const now = new Date();
+  let age = now.getFullYear() - birth.getFullYear();
+  const monthDiff = now.getMonth() - birth.getMonth();
+  if (monthDiff < 0 || (monthDiff === 0 && now.getDate() < birth.getDate())) {
+    age -= 1;
+  }
+  return `${age} años`;
+}
 
 const ERROR_LABELS: Record<string, string> = {
   denominador_comun: 'Denominador común',
@@ -227,33 +247,78 @@ function childStats(state: FamilyState, childId: string) {
   };
 }
 
-export default function ParentDashboard() {
-  const [state, setState] = useState<FamilyState>(() => getState());
-  const [form, setForm] = useState({
-    studentId: 'hijo-2eso',
+export interface ParentDashboardProps {
+  parentId?: string;
+}
+
+export default function ParentDashboard({ parentId }: ParentDashboardProps = {}) {
+  const supabaseMode = isSupabaseConfigured();
+  const [state, setState] = useState<FamilyState>(() =>
+    supabaseMode ? { profiles: [], missions: [], attemptLogs: [] } : getState()
+  );
+  const [form, setForm] = useState(() => ({
+    studentId: getState().profiles.find((p) => p.role === 'student')?.id ?? 'hijo-2eso',
     topicId: CURRICULUM_TOPICS[0].id,
     level: '1',
     targetCount: '5',
     dueDate: '',
     note: '',
-  });
+  }));
   const [formMsg, setFormMsg] = useState<string | null>(null);
   const [importText, setImportText] = useState('');
   const [importError, setImportError] = useState<string | null>(null);
   const [importOk, setImportOk] = useState<string | null>(null);
   const [imported, setImported] = useState<ExerciseInstance[]>(() => readImportedExercises());
 
+  const childProfiles = state.profiles.filter((p) => p.role === 'student');
+
+  function applyLoadedState(next: FamilyState) {
+    setState(next);
+    const students = next.profiles.filter((p) => p.role === 'student');
+    setForm((f) =>
+      students.some((p) => p.id === f.studentId) || students.length === 0
+        ? f
+        : { ...f, studentId: students[0].id }
+    );
+  }
+
+  async function reloadSupabase() {
+    if (!supabaseMode || !parentId) return;
+    const next = await fetchFamilyStateForParent(parentId);
+    applyLoadedState(next);
+  }
+
+  useEffect(() => {
+    if (!supabaseMode || !parentId) return;
+    let active = true;
+    fetchFamilyStateForParent(parentId)
+      .then((next) => {
+        if (!active) return;
+        setState(next);
+        const students = next.profiles.filter((p) => p.role === 'student');
+        setForm((f) =>
+          students.some((p) => p.id === f.studentId) || students.length === 0
+            ? f
+            : { ...f, studentId: students[0].id }
+        );
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [supabaseMode, parentId]);
+
   function refresh() {
     setState(getState());
   }
 
-  function handleCreateMission(event: FormEvent) {
+  async function handleCreateMission(event: FormEvent) {
     event.preventDefault();
     const topic = CURRICULUM_TOPICS.find((t) => t.id === form.topicId);
     if (!topic) return;
     const level = Number(form.level) as DifficultyLevel;
     const targetCount = Math.min(50, Math.max(1, Math.round(Number(form.targetCount)) || 1));
-    createParentMission({
+    const input = {
       studentId: form.studentId,
       subjectId: topic.subjectId,
       courseId: topic.courseId,
@@ -262,8 +327,20 @@ export default function ParentDashboard() {
       targetCount,
       dueDate: form.dueDate,
       note: form.note,
-    });
-    refresh();
+    };
+    if (supabaseMode) {
+      if (!parentId) return;
+      try {
+        await createMissionInSupabase(parentId, input);
+        await reloadSupabase();
+      } catch {
+        setFormMsg('No se pudo crear la misión. Inténtalo de nuevo.');
+        return;
+      }
+    } else {
+      createParentMission(input);
+      refresh();
+    }
     const childName = state.profiles.find((p) => p.id === form.studentId)?.name ?? form.studentId;
     setFormMsg(`Misión creada para ${childName}: ${topic.name} (nivel ${level}).`);
   }
@@ -310,13 +387,54 @@ export default function ParentDashboard() {
         </div>
       </header>
 
+      <section className="kawaii-card p-6 space-y-4">
+        <div className="space-y-1">
+          <h2 className="kawaii-title text-xl text-pink-600">👧 Mis alumnos</h2>
+          <p className="text-sm text-plum-soft">
+            Da de alta a tus hijos con su curso, fecha de nacimiento y avatar kawaii.
+          </p>
+        </div>
+        {supabaseMode ? (
+          <AddStudentForm
+            onCreated={() => {
+              void reloadSupabase().catch(() => {});
+            }}
+          />
+        ) : (
+          <p className="rounded-2xl border-2 border-purple-100 bg-purple-50/70 px-4 py-3 text-sm text-plum-soft">
+            Modo demo local: configura las variables de Supabase para crear alumnos con login
+            propio.
+          </p>
+        )}
+      </section>
+
       <section className="grid gap-4 md:grid-cols-2">
-        {CHILD_IDS.map((childId) => {
-          const profile = state.profiles.find((p) => p.id === childId);
+        {childProfiles.length === 0 ? (
+          <p className="rounded-2xl border-2 border-purple-100 bg-white/70 px-4 py-3 text-sm text-plum-soft md:col-span-2">
+            Aún no hay alumnos dados de alta.
+          </p>
+        ) : null}
+        {childProfiles.map((profile) => {
+          const childId = profile.id;
           const stats = childStats(state, childId);
           return (
             <div key={childId} className="kawaii-card p-6 space-y-3">
-              <h2 className="kawaii-title text-xl text-plum">{profile?.name ?? childId}</h2>
+              <div className="flex items-center gap-3">
+                <StudentAvatar avatarId={profile.avatarId} size="md" />
+                <div>
+                  <h2 className="kawaii-title text-xl text-plum">{profile.name}</h2>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    <span className="kawaii-pill border border-purple-100 bg-purple-50 text-xs text-purple-700">
+                      {COURSE_LABELS[profile.defaultCourse]}
+                    </span>
+                    {formatAge(profile.birthDate) ? (
+                      <span className="kawaii-pill border border-pink-100 bg-pink-50 text-xs text-pink-600">
+                        {formatAge(profile.birthDate)}
+                      </span>
+                    ) : null}
+                  </div>
+                </div>
+              </div>
               <dl className="grid grid-cols-2 gap-3 text-sm">
                 <div className="rounded-2xl bg-purple-50/70 border-2 border-purple-100 p-3">
                   <dt className="text-plum-soft">Ejercicios hoy</dt>
@@ -350,19 +468,22 @@ export default function ParentDashboard() {
 
       <section className="kawaii-card p-6 space-y-4">
         <h2 className="kawaii-title text-xl text-rose-600">📡 Radar de Atascos</h2>
-        {CHILD_IDS.map((childId) => {
-          const bottlenecks = getStudentBottlenecks(childId).slice(0, 5);
-          const profile = state.profiles.find((p) => p.id === childId);
+        {childProfiles.length === 0 ? (
+          <p className="text-sm text-plum-soft">Sin alumnos todavía.</p>
+        ) : null}
+        {childProfiles.map((profile) => {
+          const childId = profile.id;
+          const bottlenecks = computeStudentBottlenecks(state, childId).slice(0, 5);
           if (bottlenecks.length === 0) {
             return (
               <p key={childId} className="text-sm text-plum-soft">
-                {profile?.name ?? childId}: sin atascos detectados todavía.
+                {profile.name}: sin atascos detectados todavía.
               </p>
             );
           }
           return (
             <div key={childId} className="space-y-2">
-              <h3 className="font-bold text-plum">{profile?.name ?? childId}</h3>
+              <h3 className="font-bold text-plum">{profile.name}</h3>
               <ul className="grid gap-2 md:grid-cols-2">
                 {bottlenecks.map((b) => (
                   <li
@@ -397,8 +518,12 @@ export default function ParentDashboard() {
               onChange={(e) => setForm({ ...form, studentId: e.target.value })}
               className="kawaii-input"
             >
-              <option value="hijo-2eso">Hijo 2º ESO</option>
-              <option value="hijo-1bach">Hijo 1º Bach</option>
+              {childProfiles.length === 0 ? <option value="">Sin alumnos</option> : null}
+              {childProfiles.map((profile) => (
+                <option key={profile.id} value={profile.id}>
+                  {profile.name}
+                </option>
+              ))}
             </select>
           </div>
           <div className="space-y-1">
@@ -523,15 +648,17 @@ export default function ParentDashboard() {
         ) : null}
       </section>
 
-      <section className="text-center">
-        <button
-          type="button"
-          onClick={handleReset}
-          className="kawaii-btn-secondary border-rose-200 px-4 py-2 text-sm text-rose-600 hover:border-rose-300"
-        >
-          Restablecer datos de prueba
-        </button>
-      </section>
+      {supabaseMode ? null : (
+        <section className="text-center">
+          <button
+            type="button"
+            onClick={handleReset}
+            className="kawaii-btn-secondary border-rose-200 px-4 py-2 text-sm text-rose-600 hover:border-rose-300"
+          >
+            Restablecer datos de prueba
+          </button>
+        </section>
+      )}
     </div>
   );
 }

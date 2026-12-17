@@ -58,6 +58,10 @@ export interface StudentProfile {
   defaultCourse: CourseId;
   stars: number;
   streakDays: number;
+  email?: string;
+  birthDate?: string;
+  avatarId?: string;
+  parentId?: string | null;
 }
 
 export interface Mission {

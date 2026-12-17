@@ -4,6 +4,8 @@ import { useRef, useState } from 'react';
 import type { ExerciseInstance, StepAttemptRecord } from '@/types/exercise';
 import { validateStepAnswer } from '@/lib/math-validator';
 import { recordExerciseAttempt } from '@/lib/store/family-store';
+import { recordAttemptInSupabase } from '@/lib/data/supabase-store';
+import { isSupabaseConfigured } from '@/lib/supabase/config';
 import MathText from './MathText';
 import MathInputBar from './MathInputBar';
 import VisualCanvas from './VisualCanvas';
@@ -75,7 +77,7 @@ export default function StepSolver({
     }));
     const star = stepStates.every((s) => !s.usedExplanation);
     const durationSeconds = computeDurationSeconds(exerciseStartMs);
-    recordExerciseAttempt({
+    const attempt = {
       studentId,
       subjectId: exercise.subjectId,
       courseId: exercise.courseId,
@@ -85,7 +87,12 @@ export default function StepSolver({
       earnedStar: star,
       durationSeconds,
       stepsLog,
-    });
+    };
+    if (isSupabaseConfigured()) {
+      void recordAttemptInSupabase(attempt).catch(() => {});
+    } else {
+      recordExerciseAttempt(attempt);
+    }
     setEarnedStar(star);
     setFinished(true);
     onCompleted?.(star);

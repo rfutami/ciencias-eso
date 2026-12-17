@@ -1,12 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { CURRICULUM_TOPICS, getTopicMeta } from '@/lib/curriculum';
 import { getState, type FamilyState } from '@/lib/store/family-store';
+import { fetchStudentState } from '@/lib/data/supabase-store';
+import { isSupabaseConfigured } from '@/lib/supabase/config';
 import type { CurriculumTopic } from '@/lib/curriculum';
 import type { DifficultyLevel, SubjectId } from '@/types/exercise';
 import KawaiiMascot from '@/components/KawaiiMascot';
+import StudentAvatar from '@/components/StudentAvatar';
 
 interface StudentDashboardProps {
   studentId: string;
@@ -45,10 +48,32 @@ function TopicCard({ topic, studentId }: { topic: CurriculumTopic; studentId: st
 }
 
 export default function StudentDashboard({ studentId }: StudentDashboardProps) {
-  const [state, setState] = useState<FamilyState>(() => getState());
+  const supabaseMode = isSupabaseConfigured();
+  const [state, setState] = useState<FamilyState>(() =>
+    supabaseMode ? { profiles: [], missions: [], attemptLogs: [] } : getState()
+  );
   const [subjectFilter, setSubjectFilter] = useState<SubjectId>('MAT');
 
+  useEffect(() => {
+    if (!supabaseMode) return;
+    let active = true;
+    fetchStudentState(studentId)
+      .then((loaded) => {
+        if (active) setState(loaded);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [supabaseMode, studentId]);
+
   function refresh() {
+    if (supabaseMode) {
+      fetchStudentState(studentId)
+        .then((loaded) => setState(loaded))
+        .catch(() => {});
+      return;
+    }
     setState(getState());
   }
 
@@ -80,11 +105,17 @@ export default function StudentDashboard({ studentId }: StudentDashboardProps) {
         <div className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-pink-100/70" />
         <div className="pointer-events-none absolute -left-8 -bottom-10 h-32 w-32 rounded-full bg-purple-100/70" />
         <div className="relative flex flex-wrap items-center gap-4">
-          <KawaiiMascot variant="cat" size={88} celebrating className="drop-shadow-sm" />
+          <StudentAvatar avatarId={profile?.avatarId} size="lg" />
           <div className="space-y-1">
             <p className="text-sm font-bold text-pink-500">¡Hola de nuevo! 💕</p>
             <h1 className="kawaii-title text-3xl text-plum sm:text-4xl">{studentName}</h1>
           </div>
+          <KawaiiMascot
+            variant="cat"
+            size={72}
+            celebrating
+            className="ml-auto hidden drop-shadow-sm sm:block"
+          />
           <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
             <span className="kawaii-pill bg-amber-100 text-amber-700 border-2 border-amber-200">
               ⭐ {profile?.stars ?? 0} estrellas
